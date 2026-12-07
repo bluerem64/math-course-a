@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.000
+A right triangle has a 5 cm leg opposite θ and a 12 cm leg adjacent to θ. Find θ to the nearest degree.
+
+00:00:14.000 --> 00:00:22.000
+The known sides are opposite and adjacent, so tan θ = 5/12.
+
+00:00:22.000 --> 00:00:28.000
+Apply the inverse tangent: θ = arctan(5/12).
+
+00:00:28.000 --> 00:00:36.000
+In degree mode this is about 22.62°, which rounds to 23°.

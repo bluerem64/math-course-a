@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mathwise: Holiday Edition — Online Math Courses</title>
+<title>Mathwise · Online Math Courses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./math-labs.css">
 <style>
 :root{
-  --bg:#f8f5ee;
-  --bg-grad:radial-gradient(circle at 12% 8%,rgba(184,29,51,.07),transparent 42%),radial-gradient(circle at 88% 18%,rgba(20,69,47,.08),transparent 45%);
+  --brand:#17674f;
+  --brand-on:#fff;
+  --bg:#f3f7f4;
+  --bg-grad:radial-gradient(circle at 88% 18%,rgba(20,69,47,.08),transparent 45%);
   --card:#ffffff;
-  --card-alt:#f3efe6;
+  --card-alt:#edf4ee;
   --tx:#15241d;
   --mu:#576b61;
-  --bd:#e2dccf;
-  --ac:#b81d33;
+  --bd:#d5e2da;
+  --ac:var(--brand);
+  --on-ac:var(--brand-on);
   --pine:#0f3826;
   --pine-mid:#18553a;
   --gold:#e5a922;
@@ -26,6 +30,8 @@
   --shadow:0 12px 28px -18px rgba(15,56,38,.35);
 }
 [data-t=dark]{
+  --brand:#8cd6b7;
+  --brand-on:#11291f;
   --bg:#07140f;
   --bg-grad:radial-gradient(circle at 15% 10%,rgba(217,56,78,.12),transparent 45%),radial-gradient(circle at 85% 20%,rgba(244,197,66,.08),transparent 45%);
   --card:#0e231b;
@@ -43,6 +49,8 @@
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-t=light]){
+    --brand:#8cd6b7;
+    --brand-on:#11291f;
     --bg:#07140f;
     --bg-grad:radial-gradient(circle at 15% 10%,rgba(217,56,78,.12),transparent 45%),radial-gradient(circle at 85% 20%,rgba(244,197,66,.08),transparent 45%);
     --card:#0e231b;
@@ -78,11 +86,6 @@ h2{font-size:clamp(1.35rem,2.4vw,1.75rem);margin:1.8rem 0 .8rem}
 h3{font-size:1.15rem;margin:0 0 .5rem}
 .mu{color:var(--mu)}
 
-/* Festive top garland bar */
-.garland{
-  height:5px;
-  background:repeating-linear-gradient(90deg,#b81d33 0 28px,#e5a922 28px 44px,#1b5e3f 44px 72px,#fff 72px 84px);
-}
 header{
   position:sticky;top:0;z-index:20;
   background:rgba(15,56,38,.95);
@@ -117,12 +120,12 @@ header select{
 }
 header option{color:#15241d;background:#fff}
 button,.btn{
-  background:var(--ac);color:#fff;border:0;border-radius:99px;
+  background:var(--ac);color:var(--on-ac);border:0;border-radius:99px;
   padding:9px 20px;font:inherit;font-weight:700;font-size:.94rem;
   cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
   transition:transform .15s,box-shadow .15s,filter .15s;
 }
-button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -6px rgba(184,29,51,.55);filter:brightness(1.06)}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -6px rgba(23,103,79,.4);filter:brightness(1.06)}
 button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none;filter:none}
 .ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
 .ghost:hover{background:var(--card-alt);box-shadow:none;filter:none}
@@ -144,7 +147,7 @@ main{max-width:1040px;width:100%;margin:0 auto;padding:28px 20px 60px;flex:1;pos
 
 .hero{
   margin:0 0 28px;padding:44px 36px;border-radius:28px;
-  background:linear-gradient(135deg,#0f3826 0%,#175339 55%,#7c1626 100%);
+  background:linear-gradient(135deg,#0f3826 0%,#175339 55%,#116b55 100%);
   color:#fdf8ee;position:relative;overflow:hidden;
   box-shadow:0 20px 40px -22px rgba(15,56,38,.7);
   border:1px solid rgba(255,255,255,.14);
@@ -253,25 +256,8 @@ footer .ghost:hover{background:rgba(255,255,255,.12)}
 
 svg{max-width:100%;background:var(--card);border:1px solid var(--bd);border-radius:14px}
 
-/* Subtle festive snowfall */
-.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.flake{
-  position:absolute;top:-10%;color:rgba(255,255,255,.8);
-  text-shadow:0 0 6px rgba(15,56,38,.25);
-  animation:fall linear infinite;user-select:none;
-}
-:root:not([data-t=dark]) .flake{color:rgba(159,190,206,.75)}
-@keyframes fall{
-  0%{transform:translateY(-10vh) translateX(0) rotate(0deg);opacity:0}
-  10%{opacity:.9}
-  90%{opacity:.9}
-  100%{transform:translateY(110vh) translateX(24px) rotate(360deg);opacity:0}
-}
-@media(prefers-reduced-motion:reduce){.snow{display:none}}
-.no-snow .snow{display:none}
-
 @media print{
-  header,footer,.np,.crumbs,.snow,.garland{display:none!important}
+  header,footer,.np,.crumbs{display:none!important}
   body{background:#fff}
   main{padding:0}
 }
@@ -281,8 +267,6 @@ svg{max-width:100%;background:var(--card);border:1px solid var(--bd);border-radi
   color:#15241d;border-radius:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;
 }
 .cert-inner{border:2px solid rgba(229,169,34,.65);border-radius:10px;padding:34px 24px;position:relative}
-.cert-corner{position:absolute;font-size:1.35rem;opacity:.85}
-.cert-tl{top:10px;left:14px}.cert-tr{top:10px;right:14px}.cert-bl{bottom:10px;left:14px}.cert-br{bottom:10px;right:14px}
 .cert-kicker{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#14452f;margin:0 0 10px}
 .cert h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0}
 .cert .nm{font-family:"Fraunces","Georgia",serif;font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;border-bottom:2px solid #15241d;display:inline-block;padding:0 32px 4px;margin:10px 0 14px}
@@ -302,37 +286,60 @@ svg{max-width:100%;background:var(--card);border:1px solid var(--bd);border-radi
   pointer-events:none;transition:opacity .2s,transform .2s;
 }
 .toast.show{opacity:1;transform:translateY(0)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:28px}
+.hero img{width:100%;border-radius:18px;display:block}
+.hero .row{margin:0}
+.hero .ghost{color:#fff;border-color:#a5c6b6}
+.hero .ghost:hover{background:rgba(255,255,255,.12)}
+.course-art{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:14px}
+.course-card .btn{background:#17674f;color:white}
+.course-card .btn[style]{color:#fff}
+.search-field{display:grid;gap:6px;max-width:34rem;font-weight:700}
+.search-field input{width:100%}
+.lesson-results{padding-left:1.35rem}
+.lesson-results li{margin:.6rem 0}
+.lesson-results small{display:block;color:var(--mu)}
+.walkthrough video{display:block;width:100%;max-width:640px;border-radius:12px;background:#102921}
+.walkthrough details{margin-top:12px}
+summary{cursor:pointer}
+#lesson-lab{margin-top:16px}
+@media(max-width:690px){.hero{grid-template-columns:1fr;padding:24px}.hero img{max-height:240px;object-fit:cover}}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:16px}}
 </style>
 </head>
 <body>
-<div class="snow" id="snow" aria-hidden="true"></div>
 <header>
-  <div class="garland" aria-hidden="true"></div>
   <div class="nav-inner">
-    <a class="logo" href="#/"><span>🎄</span><span>Mathwise</span></a>
+    <a class="logo" href="#/">Mathwise</a>
     <select id="cs" aria-label="Courses"></select>
     <a href="#/courses">Catalog</a>
+    <a href="#/labs">Labs</a>
+    <a href="#/progress">Progress</a>
     <span class="sp"></span>
     <span id="pg" class="badge" title="Units passed"></span>
     <a href="#/support">Support</a>
-    <button class="ghost" id="sn" aria-label="Toggle snowfall">❄️ Snow</button>
     <button class="ghost" id="th" aria-label="Toggle dark mode">🌙 Theme</button>
   </div>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer>
-  <div>✨ Happy Holidays from Mathwise! Need technical support or have questions about a course? <a href="mailto:monkey52650@gmail.com?subject=Math%20Course%20Support">Email monkey52650@gmail.com</a></div>
+  <div>Need technical support or have questions about a course? <a href="mailto:monkey52650@gmail.com?subject=Math%20Course%20Support">Email monkey52650@gmail.com</a></div>
   <button class="ghost" id="rs">Reset progress</button>
 </footer>
 <dialog id="dlg"></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./math-labs.js"></script>
 <script>
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
 const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 const M=s=>String(s).replace(/\^\(([^)]+)\)/g,'<sup>$1</sup>').replace(/\^(-?\d+)/g,'<sup>$1</sup>');
 const sg=n=>n<0?`− ${-n}`:`+ ${n}`,P=n=>n<0?`(${n})`:n;
-let S={name:'',done:{},pass:{},fin:{},prev:0,th:'',snow:1},TI;
+let S={name:'',done:{},pass:{},fin:{},prev:0,th:'',last:{},labs:{}},TI;
 try{Object.assign(S,JSON.parse(localStorage.getItem('mw1')||'{}'))}catch(e){}
+for(const key of ['last','labs']){
+  if(!S[key]||typeof S[key]!=='object'||Array.isArray(S[key]))S[key]={};
+}
 const ytId=u=>{try{return new URL(u).searchParams.get("v")}catch(e){return null}};
 const toast=msg=>{let t=$("#toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3200)};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -692,52 +699,129 @@ function graph(el){
 }
 /* ---------- views ---------- */
 const cr=a=>`<p class="crumbs np">${a.map(([t,h])=>h?`<a href="${h}">${t}</a>`:t).join(' › ')}</p>`;
+const AXIS_COURSES = {alg1:'algebra1',geo:'geometry',alg2:'algebra2',pre:'precalculus'};
+const LESSON_LABS = {'alg1.1.1':'alg1','geo.3.2':'geo','alg2.0.1':'alg2','pre.3.1':'pre'};
+const AXIS_WALKTHROUGHS = {
+  "alg1.1.1": [
+    "slope-intercept",
+    "Graph slope-intercept form",
+    "Graph a line with slope negative three halves and a vertical intercept of four. Begin at zero, four. Move right two and down three to find the point two, one. Repeat the move to get four, negative two. Draw the straight line through your points."
+  ],
+  "geo.3.3": [
+    "right-triangle-trig",
+    "Sine, cosine, tangent, and inverse functions",
+    "A right triangle has a 5 cm leg opposite θ and a 12 cm leg adjacent to θ. Find θ to the nearest degree. The known sides are opposite and adjacent, so tan θ = 5/12. Apply the inverse tangent: θ = arctan(5/12). In degree mode this is about 22.62°, which rounds to 23°."
+  ],
+  "alg2.0.1": [
+    "graph-transformations",
+    "Graph transformations",
+    "Move the vertex of y = |x| to (3, −2) and double its steepness. Use |x − 3| so the inside reaches zero at x = 3. Multiply by 2 to double each vertical distance from the vertex. Subtract 2 to get y = 2|x − 3| − 2."
+  ],
+  "pre.3.0": [
+    "radians",
+    "Measure angles in radians",
+    "A wheel of radius 12 cm turns through 150°. Find the arc length. Convert the angle to radians by multiplying 150 by π/180, giving 5π/6. Use s = rθ to compute 12(5π/6). The rim travels 10π cm, about 31.4 cm."
+  ]
+};
+let disposeLab;
+
+function walkthrough(key) {
+  const clip=AXIS_WALKTHROUGHS[key];
+  if(!clip)return '';
+  const [file,title,transcript]=clip;
+  const base='./media/'+file;
+  return `<section class="card walkthrough"><h2>${esc(title)}</h2>
+    <video controls playsinline preload="none" poster="${base}.jpg" aria-label="${esc(title)}">
+      <source src="${base}.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="${base}.vtt">
+    </video>
+    <details><summary>Read transcript</summary><p>${esc(transcript)}</p></details>
+  </section>`;
+}
+
+function startLab(target,k) {
+  disposeLab=window.mountMathLab(target,AXIS_COURSES[k],({challengeIndex})=>{
+    S.labs[k+'.'+challengeIndex]=true;
+    save();
+  });
+}
+
+function resume(k) {
+  const last=S.last[k];
+  return Array.isArray(last)&&COURSES[k].units[last[0]]?.L[last[1]] ? `#/l/${k}/${last[0]}/${last[1]}` : '';
+}
+
+function searchCatalog() {
+  const keywords=$('#lesson-search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  $('#catalog-cards').hidden=keywords.length>0;
+  const results=$('#lesson-results');
+  if(!keywords.length){results.innerHTML='';return}
+  const links=[];
+  for(const k of K){
+    const course=COURSES[k];
+    course.units.forEach((unit,i)=>unit.L.forEach((lesson,j)=>{
+      const text=`${course.title} ${unit.t} ${lesson.t}`.toLowerCase();
+      if(keywords.every(word=>text.includes(word))){
+        links.push(`<li><a href="#/l/${k}/${i}/${j}">${esc(lesson.t)}</a><small>${esc(course.title)} · ${esc(unit.t)}</small></li>`);
+      }
+    }));
+  }
+  results.innerHTML=links.length ? `<p>${links.length} matching lessons</p><ul class="lesson-results">${links.join('')}</ul>` : '<p>No matching lessons. Try a topic such as slope or logarithms.</p>';
+}
+
 const cc=k=>{
   let c=COURSES[k],np=c.units.filter((u,i)=>S.pass[uk(k,i)]!=null).length;
-  return`<div class="card course-card" style="border-top:5px solid ${c.color}"><h3>${c.title}</h3><p class="mu">${c.level} · ${c.units.length} units · ${np}/${c.units.length} passed<br>Prerequisite: ${c.pre}</p><div class="bar"><i style="width:${100*np/c.units.length}%;background:${c.color}"></i></div><div class="card-foot"><button class="ghost" onclick="pv('${k}')">Preview</button><a class="btn" style="background:${c.color}" href="#/c/${k}">${np?'Continue':'Start course'}</a></div></div>`;
+  return`<div class="card course-card" style="border-top:5px solid ${c.color}"><img class="course-art" src="./media/${AXIS_COURSES[k]}.webp" alt="" width="480" height="320" loading="lazy"><h3>${c.title}</h3><p class="mu">${c.level} · ${c.units.length} units · ${np}/${c.units.length} passed<br>Prerequisite: ${c.pre}</p><div class="bar"><i style="width:${100*np/c.units.length}%;background:${c.color}"></i></div><div class="card-foot"><button class="ghost" onclick="pv('${k}')">Preview</button><a class="btn" style="background:${c.color}" href="${resume(k)||'#/c/'+k}">${resume(k)?'Resume lesson':np?'Continue course':'Start course'}</a></div></div>`;
 };
 window.pv=k=>{
   let c=COURSES[k],l=c.units.find(u=>u.L.length);
   $('#dlg').innerHTML=`<h2>${c.title}</h2><ol>${c.units.map(u=>`<li>${u.t}</li>`).join('')}</ol>${l?`<h3>Sample lesson: ${l.L[0].t}</h3>${l.L[0].n}`:''}<p><b>You will be able to:</b> ${c.can}</p><div class="row"><a class="btn" style="background:${c.color}" href="#/c/${k}" onclick="$('#dlg').close()">Start course</a><button class="ghost" onclick="$('#dlg').close()">Close</button></div>`;
   $('#dlg').showModal();
 };
-const STEPS=[
-  ['📖','Learn','Read concise lessons with worked examples and video walkthroughs.'],
-  ['✏️','Practice','Check your understanding with instant hints and step-by-step solutions.'],
-  ['🎯','Unit exam','Score 80% or higher on each unit exam to unlock your mastery badge.'],
-  ['🏆','Final','Tackle a 40-question cumulative exam across every unit in the course.'],
-  ['📜','Certificate','Print or save a personalized Mathwise completion certificate.']
-];
 const V={
-  home:()=>`<section class="hero"><div class="hero-inner"><p class="star">🎄 HOLIDAY EDITION · SELF-PACED MATH COURSES</p><h1>Learn math. Practice. Earn a certificate.</h1><p>Self-paced courses with clear lessons, instant-feedback practice, timed exams, and a festive certificate when you pass.</p><a class="btn" href="#/courses">Choose your course →</a></div></section><h2>Choose your course</h2><div class="grid">${K.map(cc).join('')}</div><h2>How it works</h2><div class="grid">${STEPS.map(([ic,s,d],i)=>`<div class="card step-card"><div class="step-num">${i+1}</div><h3>${ic} ${s}</h3><p class="mu" style="margin:0;font-size:.92rem">${d}</p></div>`).join('')}</div>`,
-  courses:()=>`${cr([['Home','#/'],['Courses']])}<h1>Course catalog</h1><div class="grid">${K.map(cc).join('')}</div>`,
-  support:()=>`${cr([['Home','#/'],['Support']])}<h1>Support</h1><div class="card"><p>Need technical support or have questions about a course? <a href="mailto:monkey52650@gmail.com?subject=Math%20Course%20Support">Email monkey52650@gmail.com</a></p><h3>Video credits</h3><p>Videos are hosted by their original YouTube creators. Links curated using <a target="_blank" rel="noopener" href="https://gohs.tvusd.k12.ca.us/academics/departments/mathematics/algebra-1-team">Great Oak High School Algebra 1 resources</a> and <a target="_blank" rel="noopener" href="https://gohs.tvusd.k12.ca.us/academics/departments/mathematics/geometry-team">Geometry resources</a>, alongside The Organic Chemistry Tutor and other educational creators. Additional video references: <a target="_blank" rel="noopener" href="https://gohs.tvusd.k12.ca.us/academics/departments/mathematics/algebra-2-team">Great Oak Algebra 2</a>, <a target="_blank" rel="noopener" href="https://www.xomath.com/precalculustrigvideolibrary">XO Math</a>, <a target="_blank" rel="noopener" href="https://openintro.org/book/apex/">OpenIntro APEX Calculus</a> and Khan Academy. All videos remain hosted by their respective creators.</p></div>`,
+  home:()=>`<section class="hero"><div class="hero-inner"><h1>Learn math at your own pace</h1><p>Study with worked examples, explore ideas in interactive labs, and earn a certificate when you pass.</p><div class="row"><a class="btn" href="#/courses">Browse courses</a><a class="btn ghost" href="#/labs">Explore math labs</a></div></div><img src="./media/hero.webp" alt="" fetchpriority="high"></section><h2>Choose your course</h2><div class="grid">${K.map(cc).join('')}</div>`,
+  courses:()=>`${cr([['Home','#/'],['Courses']])}<h1>Course catalog</h1><label class="search-field" for="lesson-search">Find a lesson<input id="lesson-search" type="search" placeholder="Search topics, units, or courses"></label><section id="lesson-results" aria-label="Lesson search results" aria-live="polite"></section><div id="catalog-cards"><h2>All courses</h2><div class="grid">${K.map(cc).join('')}</div></div>`,
+  labs:(k='alg1')=>`${cr([['Home','#/'],['Math labs']])}<h1>Math labs</h1><p>Explore a model, then solve its three challenges.</p><nav class="row" aria-label="Choose a math lab">${K.map(id=>`<a class="btn ${id===k?'':'ghost'}" href="#/labs/${id}" ${id===k?'aria-current="page"':''}>${COURSES[id].title}</a>`).join('')}</nav><div id="lesson-lab"></div>`,
+  progress:()=>`${cr([['Home','#/'],['Progress']])}<h1>Your progress</h1><p>Progress is saved in this browser.</p><div class="grid">${K.map(k=>{
+    const course=COURSES[k];
+    const lessons=course.units.flatMap((u,i)=>u.L.map((_,j)=>k+'.'+i+'.'+j));
+    const done=lessons.filter(key=>S.done[key]).length;
+    const passed=course.units.filter((_,i)=>S.pass[uk(k,i)]!=null).length;
+    const solved=[0,1,2].filter(i=>S.labs[k+'.'+i]).length;
+    return `<article class="card course-card"><h2>${course.title}</h2><p>${done}/${lessons.length} lessons complete<br>${passed}/${course.units.length} unit exams passed<br>${solved}/3 lab challenges solved</p><div class="card-foot"><a class="btn" href="${resume(k)||'#/c/'+k}">${resume(k)?'Resume lesson':'Open course'}</a>${S.fin[k]!=null?`<a class="btn ghost" href="#/cert/${k}">Certificate</a>`:''}</div></article>`;
+  }).join('')}</div>`,
+  support:()=>`${cr([['Home','#/'],['Support']])}<h1>Support</h1><div class="card"><p>Need technical support or have questions about a course? <a href="mailto:monkey52650@gmail.com?subject=Math%20Course%20Support">Email monkey52650@gmail.com</a></p><h3>Video credits</h3><p>Selected captioned walkthroughs come from Axis Academy. Linked videos are hosted by their original YouTube creators. Links curated using <a target="_blank" rel="noopener" href="https://gohs.tvusd.k12.ca.us/academics/departments/mathematics/algebra-1-team">Great Oak High School Algebra 1 resources</a> and <a target="_blank" rel="noopener" href="https://gohs.tvusd.k12.ca.us/academics/departments/mathematics/geometry-team">Geometry resources</a>, alongside The Organic Chemistry Tutor and other educational creators. Additional video references: <a target="_blank" rel="noopener" href="https://gohs.tvusd.k12.ca.us/academics/departments/mathematics/algebra-2-team">Great Oak Algebra 2</a>, <a target="_blank" rel="noopener" href="https://www.xomath.com/precalculustrigvideolibrary">XO Math</a>, <a target="_blank" rel="noopener" href="https://openintro.org/book/apex/">OpenIntro APEX Calculus</a> and Khan Academy. All videos remain hosted by their respective creators.</p></div>`,
   c:k=>{
     let c=COURSES[k],np=c.units.filter((u,i)=>S.pass[uk(k,i)]!=null).length,allp=np==c.units.length||S.prev;
-    return`${cr([['Home','#/'],[c.title]])}<div class="card" style="border-top:6px solid ${c.color}"><h1>${c.title}</h1><p class="mu">${np}/${c.units.length} units passed</p><div class="bar"><i style="width:${100*np/c.units.length}%;background:${c.color}"></i></div><p><label><input type="checkbox" id="pvw" ${S.prev?'checked':''}> Preview mode: try the final exam early (no certificate until all units pass)</label></p></div>
+    return`${cr([['Home','#/'],[c.title]])}<div class="card" style="border-top:6px solid ${c.color}"><h1>${c.title}</h1><p class="mu">${np}/${c.units.length} units passed</p><div class="bar"><i style="width:${100*np/c.units.length}%;background:${c.color}"></i></div><p><label><input type="checkbox" id="pvw" ${S.prev?'checked':''}> Preview mode: try the final exam early (no certificate until all units pass)</label></p><div class="row">${resume(k)?`<a class="btn" href="${resume(k)}">Resume last lesson</a>`:''}<a class="btn ghost" href="#/labs/${k}">Open math lab</a></div></div>
 ${c.units.map((u,i)=>{let o=open(k,i),has=u.L.length>0,p=S.pass[uk(k,i)];return`<div class="card ${o?'':'lock'}"><h3>Unit ${i+1}: ${u.t} ${p!=null?`<span class="badge">Passed ${p}%</span>`:''}</h3>${u.v?`<p><a class="intro-btn" href="${u.v}" target="_blank" rel="noopener">▶ Watch unit introduction</a></p>`:''}${has?`<ul>${u.L.map((l,j)=>`<li>${o?`<a href="#/l/${k}/${i}/${j}">${l.t}</a>`:l.t}${S.done[k+'.'+i+'.'+j]?'<span class="pill-done">✓ Done</span>':''}</li>`).join('')}</ul><div class="row"><a class="btn ${o?'':'lock'}" ${o?`href="#/p/${k}/${i}"`:'aria-disabled="true"'}>Practice test</a><a class="btn ${o?'':'lock'}" ${o?`href="#/x/${k}/${i}"`:'aria-disabled="true"'}>Unit exam</a></div>`:'<p class="mu">Coming soon — lessons and assessments are not available yet.</p>'}</div>`}).join('')}
 <div class="card"><div class="${allp?'':'lock'}"><h3>🏆 Final exam (40 questions)</h3><p class="mu">Unlocks after every unit exam is passed.</p></div><div class="row">${allp&&cg(k).length?`<a class="btn" href="#/f/${k}">Start final exam</a>`:''}${S.fin[k]!=null?`<a class="btn" href="#/cert/${k}">View certificate</a>`:`<button type="button" class="ghost" onclick="location.hash='#/cert/${k}/preview'">📜 Preview certificate</button>`}</div></div>`;
   },
   l:(k,i,j)=>{
     i=+i;j=+j;let c=COURSES[k],u=c.units[i],l=u.L[j],key=k+'.'+i+'.'+j,nx=u.L[j+1]?`#/l/${k}/${i}/${j+1}`:`#/p/${k}/${i}`,pv=j?`#/l/${k}/${i}/${j-1}`:`#/c/${k}`;
-    return`${cr([['Home','#/'],[c.title,'#/c/'+k],['Unit '+(i+1),'#/c/'+k],['Lesson '+(j+1)]])}<h1>${l.t}</h1><div class="vid">${l.v?`<a class="video-link" href="${l.v}" target="_blank" rel="noopener">${ytId(l.v)?`<img src="https://i.ytimg.com/vi/${ytId(l.v)}/hqdefault.jpg" alt="Lesson video thumbnail" loading="lazy">`:""}<span>▶ Watch lesson video</span></a>`:'<p>Video not yet available.</p>'}</div><div class="card">${l.n}</div><div id="act"></div><h2>Check your understanding</h2><div id="qz"></div><div class="row np"><a class="btn ghost" href="${pv}">Previous</a><button id="mk">${S.done[key]?'Completed ✓':'Mark complete'}</button><a class="btn" href="${nx}">Next</a></div>`;
+    return`${cr([['Home','#/'],[c.title,'#/c/'+k],['Unit '+(i+1),'#/c/'+k],['Lesson '+(j+1)]])}<h1>${l.t}</h1><div class="card">${l.n}</div>${walkthrough(key)}<div class="vid">${l.v?`<a class="video-link" href="${l.v}" target="_blank" rel="noopener">${ytId(l.v)?`<img src="https://i.ytimg.com/vi/${ytId(l.v)}/hqdefault.jpg" alt="Lesson video thumbnail" loading="lazy">`:""}<span>▶ Watch lesson video</span></a>`:'<p>Video not yet available.</p>'}</div><div id="act"></div>${LESSON_LABS[key]?'<div id="lesson-lab"></div>':''}<h2>Check your understanding</h2><div id="qz"></div><div class="row np"><a class="btn ghost" href="${pv}">Previous</a><button id="mk">${S.done[key]?'Completed ✓':'Mark complete'}</button><a class="btn" href="${nx}">Next</a></div>`;
   },
   p:(k,i)=>{i=+i;let c=COURSES[k],u=c.units[i];return`${cr([['Home','#/'],[c.title,'#/c/'+k],['Unit '+(i+1),'#/c/'+k],['Practice test']])}<h1>Practice test: ${u.t}</h1><p class="mu">12 questions. Retake as often as you like, with hints and full solutions.</p><div id="qz"></div>`},
   x:(k,i)=>{i=+i;let c=COURSES[k];return`${cr([['Home','#/'],[c.title,'#/c/'+k],['Unit '+(i+1),'#/c/'+k],['Unit exam']])}<h1>Unit exam: ${c.units[i].t}</h1><div class="card"><p>15 questions. 80% to pass.</p><label><input type="checkbox" id="tm"> Timed (20 minutes)</label><p><button id="go">Start exam</button></p></div><div id="tmr" class="badge"></div><div id="qz"></div>`},
   f:k=>`${cr([['Home','#/'],[COURSES[k].title,'#/c/'+k],['Final exam']])}<h1>${COURSES[k].title} final exam</h1><div class="card"><p>40 cumulative questions covering every unit. 80% to pass.</p><label><input type="checkbox" id="tm"> Timed (60 minutes)</label><p><button id="go">Start exam</button></p></div><div id="tmr" class="badge"></div><div id="qz"></div>`,
   cert:(k,mode)=>{
     let c=COURSES[k],isPrev=mode=='preview'&&S.fin[k]==null,score=isPrev?95:S.fin[k],d=new Date().toLocaleDateString(),h=[...(S.name+k+d)].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7).toString(36).toUpperCase();
-    return`${cr([['Home','#/'],[c.title,'#/c/'+k],['Certificate']])}${isPrev?'<p class="mu np"><b>Sample preview</b> — pass all unit exams and the final exam to earn your official certificate.</p>':''}<div class="row np" style="margin-bottom:16px"><label>Your name <input id="nm" placeholder="Enter your name" value="${esc(S.name)}"></label>${isPrev?`<label>Course <select id="cc-pick">${K.map(x=>`<option value="${x}" ${x==k?'selected':''}>${COURSES[x].title}</option>`).join('')}</select></label>`:''}<button type="button" id="dl-pdf">📥 Download PDF</button><button type="button" class="ghost" id="dl-png">🖼️ Save PNG</button><button type="button" class="ghost" onclick="window.print()">🖨️ Print</button></div><div class="cert" style="--ac:${c.color}"><div class="cert-inner"><span class="cert-corner cert-tl" aria-hidden="true">🎄</span><span class="cert-corner cert-tr" aria-hidden="true">❄️</span><span class="cert-corner cert-bl" aria-hidden="true">❄️</span><span class="cert-corner cert-br" aria-hidden="true">🎄</span><p class="cert-kicker">Mathwise Holiday Edition · Certificate of Completion</p><p style="margin:6px 0">This certifies that</p><p class="nm" id="cn">${esc(S.name||'Your Name')}</p><p style="margin:6px 0">has successfully completed the self-paced curriculum in</p><h1 style="color:${c.color}">${c.title}</h1><div class="cert-meta"><span><b>Final Score:</b> ${score}%</span><span><b>Course Hours:</b> ${c.hours} hrs</span><span><b>Date:</b> ${d}</span></div><div class="cert-seal"><span>★ HOLIDAY ★</span><span>MATHWISE</span><span>HONORS</span></div><p style="font-size:.88rem;margin:8px 0 4px"><b>Certificate ID:</b> <span id="cid">MW-${h}</span></p><p style="font-size:.8rem;color:#576b61;margin:0">Mathwise course completion certificate · not an accredited school credential.</p></div></div>`;
+    return`${cr([['Home','#/'],[c.title,'#/c/'+k],['Certificate']])}${isPrev?'<p class="mu np"><b>Sample preview</b> — pass all unit exams and the final exam to earn your official certificate.</p>':''}<div class="row np" style="margin-bottom:16px"><label>Your name <input id="nm" placeholder="Enter your name" value="${esc(S.name)}"></label>${isPrev?`<label>Course <select id="cc-pick">${K.map(x=>`<option value="${x}" ${x==k?'selected':''}>${COURSES[x].title}</option>`).join('')}</select></label>`:''}<button type="button" id="dl-pdf">📥 Download PDF</button><button type="button" class="ghost" id="dl-png">🖼️ Save PNG</button><button type="button" class="ghost" onclick="window.print()">🖨️ Print</button></div><div class="cert" style="--ac:${c.color}"><div class="cert-inner"><p class="cert-kicker">Mathwise · Certificate of Completion</p><p style="margin:6px 0">This certifies that</p><p class="nm" id="cn">${esc(S.name||'Your Name')}</p><p style="margin:6px 0">has successfully completed the self-paced curriculum in</p><h1 style="color:${c.color}">${c.title}</h1><div class="cert-meta"><span><b>Final Score:</b> ${score}%</span><span><b>Course Hours:</b> ${c.hours} hrs</span><span><b>Date:</b> ${d}</span></div><div class="cert-seal"><span>★</span><span>MATHWISE</span><span>HONORS</span></div><p style="font-size:.88rem;margin:8px 0 4px"><b>Certificate ID:</b> <span id="cid">MW-${h}</span></p><p style="font-size:.8rem;color:#576b61;margin:0">Mathwise course completion certificate · not an accredited school credential.</p></div></div>`;
   }
 };
 /* ---------- router ---------- */
 function bind(v,a){
   let [k,i,j]=a;
+  if(v=='courses')$('#lesson-search').oninput=searchCatalog;
+  if(v=='labs')startLab($('#lesson-lab'),k||'alg1');
   if(v=='c')$('#pvw').onchange=e=>{S.prev=e.target.checked?1:0;save();route()};
   if(v=='l'){
     let l=COURSES[k].units[i].L[j];
+    const lab=LESSON_LABS[k+'.'+i+'.'+j];
+    if(S.last[k]?.[0]!==i||S.last[k]?.[1]!==j){S.last[k]=[i,j];save()}
+    if(lab)startLab($('#lesson-lab'),lab);
     if(l.a=='solver')solver($('#act'));
-    if(l.a=='graph')graph($('#act'));
+    if(l.a=='graph'&&!lab)graph($('#act'));
     quiz($('#qz'),mk(l.g,5),'l');
     $('#mk').onclick=e=>{S.done[k+'.'+i+'.'+j]=1;save();e.target.textContent='Completed ✓'};
   }
@@ -772,7 +856,7 @@ function bind(v,a){
       ctx.strokeStyle='#e5a922';ctx.lineWidth=4;ctx.strokeRect(62,62,1476,1006);
       ctx.textAlign='center';
       ctx.fillStyle='#14452f';ctx.font='700 24px sans-serif';
-      ctx.fillText('MATHWISE HOLIDAY EDITION  ·  CERTIFICATE OF COMPLETION',800,175);
+      ctx.fillText('MATHWISE  ·  CERTIFICATE OF COMPLETION',800,175);
       ctx.fillStyle='#34483e';ctx.font='500 28px sans-serif';
       ctx.fillText('This certifies that',800,265);
       let nm=S.name||'Your Name';
@@ -789,7 +873,7 @@ function bind(v,a){
       ctx.beginPath();ctx.arc(800,825,74,0,Math.PI*2);ctx.fillStyle='#f4c542';ctx.fill();
       ctx.strokeStyle='#7a5400';ctx.lineWidth=5;ctx.stroke();
       ctx.fillStyle='#3a2500';ctx.font='800 18px sans-serif';
-      ctx.fillText('★ HOLIDAY ★',800,805);ctx.fillText('MATHWISE',800,832);ctx.fillText('HONORS',800,858);
+      ctx.fillText('★',800,805);ctx.fillText('MATHWISE',800,832);ctx.fillText('HONORS',800,858);
       ctx.fillStyle='#15241d';ctx.font='700 22px sans-serif';
       ctx.fillText('Certificate ID: '+getCode(),800,965);
       ctx.fillStyle='#576b61';ctx.font='400 18px sans-serif';
@@ -835,39 +919,31 @@ function bind(v,a){
 }
 function route(){
   clearInterval(TI);
+  if(disposeLab){disposeLab();disposeLab=null}
   let a=location.hash.slice(2).split('/'),v=a.shift()||'home';
-  if(!V[v]){v='home';a=[]}
-  let c=COURSES[a[0]];
+  if(!Object.hasOwn(V,v)){v='home';a=[]}
+  let c=Object.hasOwn(COURSES,a[0])?COURSES[a[0]]:null;
+  if(v=='labs'&&!c)a=[];
   if(['c','l','p','x','f','cert'].includes(v)&&!c){v='home';a=[]}
   if(c&&['l','p','x'].includes(v)){
     let u=c.units[+a[1]];
     if(!u||!u.L.length||!open(a[0],+a[1])||(v=='l'&&!u.L[+a[2]])){location.hash='#/c/'+a[0];return}
+    a[1]=String(+a[1]);
+    if(v=='l')a[2]=String(+a[2]);
   }
   if(v=='f'&&c&&(!c.units.every(u=>u.L.length)||!(c.units.every((u,i)=>S.pass[uk(a[0],i)]!=null)||S.prev))){location.hash='#/c/'+a[0];return}
   if(v=='cert'&&(!c||(S.fin[a[0]]==null&&a[1]!='preview'))){location.hash='#/c/'+(a[0]||'');return}
   let app=$('#app');
-  app.style.setProperty('--ac',c?c.color:'#b81d33');
+  app.style.setProperty('--ac',c?c.color:'var(--brand)');
+  app.style.setProperty('--on-ac',c?'#fff':'var(--brand-on)');
   app.innerHTML=V[v](...a);
   bind(v,a);
   scrollTo(0,0);
   app.focus({preventScroll:true});
 }
 function upd(){let n=Object.keys(S.pass).length;$('#pg').textContent=n+' unit'+(n==1?'':'s')+' passed'}
-function initSnow(){
-  let box=$('#snow');
-  if(!box||box.childElementCount)return;
-  const glyphs=['❄','❅','❆','•'];
-  box.innerHTML=Array.from({length:24},(_,i)=>{
-    let left=(i*4.2+Math.random()*3)%100,dur=9+Math.random()*9,delay=-Math.random()*15,sz=10+Math.random()*12;
-    return`<span class="flake" style="left:${left.toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s">${glyphs[i%glyphs.length]}</span>`;
-  }).join('');
-}
-function applySnow(){
-  document.documentElement.classList.toggle('no-snow',!S.snow);
-  $('#sn').textContent=S.snow?'❄️ Snow On':'❄️ Snow Off';
-}
 $('#cs').innerHTML='<option value="">Courses</option>'+K.map(k=>`<option value="${k}">${COURSES[k].title}</option>`).join('');
-const goHash=h=>{if(location.hash!==h)location.hash=h;route()};
+const goHash=h=>{if(location.hash!==h)location.hash=h;else route()};
 document.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('a[href^="#/"]');
   if(!a)return;
@@ -876,18 +952,16 @@ document.addEventListener('click',e=>{
 });
 $('#cs').onchange=e=>{if(e.target.value)goHash('#/c/'+e.target.value);e.target.value=''};
 $('#th').onclick=()=>{S.th=document.documentElement.dataset.t=='dark'?'light':'dark';document.documentElement.dataset.t=S.th;save()};
-$('#sn').onclick=()=>{S.snow=S.snow?0:1;applySnow();save()};
 $('#rs').onclick=()=>{
-  $('#dlg').innerHTML=`<h3>Reset all progress?</h3><p class="mu">This clears your completed lessons, unit exam scores, final exam scores, and saved name.</p><div class="row"><button id="rs-yes">Yes, reset progress</button><button class="ghost" onclick="$('#dlg').close()">Cancel</button></div>`;
+  $('#dlg').innerHTML=`<h3>Reset all progress?</h3><p class="mu">This clears your completed lessons, exam scores, lab challenges, recent lessons, and saved name.</p><div class="row"><button id="rs-yes">Yes, reset progress</button><button class="ghost" onclick="$('#dlg').close()">Cancel</button></div>`;
   $('#dlg').showModal();
   $('#rs-yes').onclick=()=>{
-    S={name:'',done:{},pass:{},fin:{},prev:0,th:S.th,snow:S.snow};
+    S={name:'',done:{},pass:{},fin:{},prev:0,th:S.th,last:{},labs:{}};
     save();upd();$('#dlg').close();route();
   };
 };
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 if(S.th)document.documentElement.dataset.t=S.th;
-initSnow();applySnow();
 addEventListener('hashchange',route);upd();route();
 </script>
 </body>
