@@ -1,6 +1,6 @@
 function certificateView(k,mode){
     let c=COURSES[k],isPrev=mode=='preview'&&S.fin[k]==null,score=isPrev?95:S.fin[k],d=new Date().toLocaleDateString(),h=[...(S.name+k+d)].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7).toString(36).toUpperCase();
-    return`${cr([['Home','#/'],[c.title,'#/c/'+k],['Certificate']])}${isPrev?'<p class="mu np"><b>Sample preview</b> — pass all unit exams and the final exam to earn your official certificate.</p>':''}<div class="row np" style="margin-bottom:16px"><label>Your name <input id="nm" placeholder="Enter your name" value="${esc(S.name)}"></label>${isPrev?`<label>Course <select id="cc-pick">${K.map(x=>`<option value="${x}" ${x==k?'selected':''}>${COURSES[x].title}</option>`).join('')}</select></label>`:''}<button type="button" id="dl-pdf">📥 Download PDF</button><button type="button" class="ghost" id="dl-png">🖼️ Save PNG</button><button type="button" class="ghost" onclick="window.print()">🖨️ Print</button></div><div class="cert" style="--ac:${c.color}"><div class="cert-inner"><p class="cert-kicker">Mathwise · Certificate of Completion</p><p style="margin:6px 0">This certifies that</p><p class="nm" id="cn">${esc(S.name||'Your Name')}</p><p style="margin:6px 0">has successfully completed the self-paced curriculum in</p><h1 style="color:${c.color}">${c.title}</h1><div class="cert-meta"><span><b>Final Score:</b> ${score}%</span><span><b>Course Hours:</b> ${c.hours} hrs</span><span><b>Date:</b> ${d}</span></div><div class="cert-seal"><span>★</span><span>MATHWISE</span><span>HONORS</span></div><p style="font-size:.88rem;margin:8px 0 4px"><b>Certificate ID:</b> <span id="cid">MW-${h}</span></p><p style="font-size:.8rem;color:#576b61;margin:0">Mathwise course completion certificate · not an accredited school credential.</p></div></div>`;
+    return`${cr([['Home','#/'],[c.title,'#/c/'+k],['Certificate']])}${isPrev?'<p class="mu np"><b>Sample preview</b> — pass all unit exams and the final exam to earn your Mathwise completion certificate.</p>':''}<div class="row np" style="margin-bottom:16px"><label>Your name <input id="nm" placeholder="Enter your name" value="${esc(S.name)}"></label>${isPrev?`<label>Course <select id="cc-pick">${K.map(x=>`<option value="${x}" ${x==k?'selected':''}>${COURSES[x].title}</option>`).join('')}</select></label>`:''}<button type="button" id="dl-pdf">📥 Download PDF</button><button type="button" class="ghost" id="dl-png">🖼️ Save PNG</button><button type="button" class="ghost" onclick="window.print()">🖨️ Print</button></div><div class="cert" style="--ac:${c.color}"><div class="cert-inner"><p class="cert-kicker">Mathwise · ${isPrev?'SAMPLE PREVIEW — NOT EARNED':'Certificate of Completion'}</p><p style="margin:6px 0">This certifies that</p><p class="nm" id="cn">${esc(S.name||'Your Name')}</p><p style="margin:6px 0">${isPrev?'Sample certificate for the self-paced curriculum in':'has successfully completed the self-paced curriculum in'}</p><h1 style="color:${c.color}">${c.title}</h1><div class="cert-meta"><span><b>${isPrev?'Sample Score:':'Final Score:'}</b> ${score}%</span><span><b>Course Hours:</b> ${c.hours} hrs</span><span><b>Date:</b> ${d}</span></div><div class="cert-seal"><span>★</span><span>MATHWISE</span><span>HONORS</span></div><p style="font-size:.88rem;margin:8px 0 4px"><b>Certificate ID:</b> <span id="cid">MW-${h}</span></p><p style="font-size:.8rem;color:#576b61;margin:0">Mathwise course completion certificate · not an accredited school credential.</p></div></div>`;
 }
 
 function bindCertificate(k,mode){
@@ -16,7 +16,7 @@ function bindCertificate(k,mode){
       ctx.strokeStyle='#e5a922';ctx.lineWidth=4;ctx.strokeRect(62,62,1476,1006);
       ctx.textAlign='center';
       ctx.fillStyle='#14452f';ctx.font='700 24px sans-serif';
-      ctx.fillText('MATHWISE  ·  CERTIFICATE OF COMPLETION',800,175);
+      ctx.fillText(isPrev?'MATHWISE · SAMPLE PREVIEW — NOT EARNED':'MATHWISE  ·  CERTIFICATE OF COMPLETION',800,175);
       ctx.fillStyle='#34483e';ctx.font='500 28px sans-serif';
       ctx.fillText('This certifies that',800,265);
       let nm=S.name||'Your Name';
@@ -25,11 +25,11 @@ function bindCertificate(k,mode){
       let w=Math.max(420,ctx.measureText(nm).width+80);
       ctx.strokeStyle='#15241d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(800-w/2,400);ctx.lineTo(800+w/2,400);ctx.stroke();
       ctx.fillStyle='#34483e';ctx.font='500 28px sans-serif';
-      ctx.fillText('has successfully completed the self-paced curriculum in',800,480);
+      ctx.fillText(isPrev?'Sample certificate for the self-paced curriculum in':'has successfully completed the self-paced curriculum in',800,480);
       ctx.fillStyle=c.color;ctx.font='800 68px Georgia, serif';
       ctx.fillText(c.title,800,585);
       ctx.fillStyle='#34483e';ctx.font='600 26px sans-serif';
-      ctx.fillText(`Final Score: ${score}%   ·   Course Hours: ${c.hours} hrs   ·   Date: ${d}`,800,685);
+      ctx.fillText(`${isPrev?'Sample Score:':'Final Score:'} ${score}%   ·   Course Hours: ${c.hours} hrs   ·   Date: ${d}`,800,685);
       ctx.beginPath();ctx.arc(800,825,74,0,Math.PI*2);ctx.fillStyle='#f4c542';ctx.fill();
       ctx.strokeStyle='#7a5400';ctx.lineWidth=5;ctx.stroke();
       ctx.fillStyle='#3a2500';ctx.font='800 18px sans-serif';
