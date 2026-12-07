@@ -25,6 +25,43 @@ const pc = (...args) => addLesson('pre', ...args);
  pc(5,'Pythagorean and reciprocal identities','dfv7sqrPRx4','The core identity sin²θ+cos²θ=1 follows from the unit circle. Dividing by cos² gives 1+tan²θ=sec²θ; dividing by sin² gives 1+cot²θ=csc²θ. Use only where all expressions are defined.','If sin θ=3/5 and θ lies in quadrant I, cos θ=√(1−9/25)=4/5.',()=>{let [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17]]);return [`In quadrant I, sin θ=${a}/${c}. Find cos θ.`,b/c,'Use cos²θ=1−sin²θ and take the positive root.',`cos θ=√(1−${a*a}/${c*c})=${b}/${c}.`]});
  pc(5,'Sum, difference and double-angle identities','jOKTlHHBpew','sin(A+B)=sin A cos B+cos A sin B; cos(A+B)=cos A cos B−sin A sin B. Subtracting an angle reverses the sign of its sine. Setting B=A gives sin 2A=2sin A cos A and cos 2A=cos²A−sin²A.','If sin θ=3/5 and cos θ=4/5, then sin 2θ=24/25.',()=>{let [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17]]);return [`If sin θ=${a}/${c} and cos θ=${b}/${c}, find sin(2θ).`,2*a*b/(c*c),'Use sin(2θ)=2sin θ cos θ.',`2×${a}/${c}×${b}/${c}=${2*a*b}/${c*c}.`]});
  pc(5,'Solving trigonometric equations on intervals','-z4EheGyyT0','Isolate a trig function, use identities to simplify if necessary, then find every angle in the given interval. General solutions repeat with the period. Factoring equations can reveal multiple families of solutions.','2cos²θ−1=0 implies cos θ=±√2/2, giving 45°,135°,225°,315° on [0°,360°).',()=>{let z=pick([[.5,60,300],[-.5,120,240],[0,90,270]]);return [`Find the larger θ in [0°,360°) satisfying cos θ=${z[0]}.`,z[2],'Locate both angles on the unit circle.',`The angles are ${z[1]}° and ${z[2]}°; larger is ${z[2]}°.`]});
+
+// Give each identity lesson enough variants for a full, distinct unit exam.
+G.pre_identity_signs = () => {
+  const [a,b,c] = pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]);
+  const quadrant = pick(['I','II','III','IV']);
+  const sine = quadrant === 'I' || quadrant === 'II' ? a : -a;
+  const cosine = quadrant === 'I' || quadrant === 'IV' ? b : -b;
+  return nu(`In quadrant ${quadrant}, sin θ = ${sine}/${c}. Find cos θ.`,cosine/c,
+    'Use the Pythagorean identity and choose the sign of x in the given quadrant.',
+    `cos²θ = 1 − ${a*a}/${c*c} = ${b*b}/${c*c}. In quadrant ${quadrant}, cos θ = ${cosine}/${c}.`,
+    'Pythagorean and reciprocal identities');
+};
+
+G.pre_double_angle_cosine = () => {
+  const [a,b,c] = pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17],[15,8,17]]);
+  const top = b*b-a*a;
+  return nu(`If sin θ = ${a}/${c} and cos θ = ${b}/${c}, find cos(2θ).`,top/(c*c),
+    'Subtract the squared sine from the squared cosine.',
+    `cos(2θ) = cos²θ − sin²θ = (${b*b} − ${a*a})/${c*c} = ${top}/${c*c}.`,
+    'Sum, difference and double-angle identities');
+};
+
+G.pre_sine_interval = () => {
+  const [value, first, second] = pick([['1/2',30,150],['-1/2',210,330],['0',0,180],['1',90,90],['-1',270,270]]);
+  const wantLargest = pick([true,false]);
+  const which = wantLargest ? 'largest' : 'smallest';
+  const solutions = first === second ? `${first}°` : `${first}° and ${second}°`;
+  return nu(`Find the ${which} angle θ in [0°, 360°) satisfying sin θ = ${value}.`,wantLargest ? second : first,
+    'Read sine as the vertical coordinate on the unit circle. Exclude 360°.',
+    `The solution set in the given interval is ${solutions}. The ${which} angle is ${wantLargest ? second : first}°.`,
+    'Solving trigonometric equations on intervals');
+};
+
+COURSES.pre.units[4].L[0].g.push('pre_identity_signs');
+COURSES.pre.units[4].L[1].g.push('pre_double_angle_cosine');
+COURSES.pre.units[4].L[2].g.push('pre_sine_interval');
+
 // Unit 6
  pc(6,'Law of sines and ambiguous triangles','WcLiwCBvWoM','For triangle sides opposite angles A,B,C, a/sin A=b/sin B=c/sin C. Use AAS or ASA directly. With SSA data, an inverse sine may give a second possible angle; test whether the angle sum remains below 180°.','If A=30°, B=90°, and a=5, b=5·1/(1/2)=10.',()=>{let a=rn();return [`A=30°, B=90°, and opposite side a=${a}. Find side b.`,2*a,'Apply a/sin A=b/sin B.',`b=${a}×1/(1/2)=${2*a}.`]});
  pc(6,'Law of cosines and triangle area','https://www.khanacademy.org/math/geometry/triangles/triangle-inequalities/v/law-of-cosines','The law of cosines c²=a²+b²−2ab cos C applies to SAS and SSS triangles. For area from two sides and their included angle, K=ab sin C/2.','With a=5,b=5,C=60°, c²=25+25−50(1/2)=25, so c=5.',()=>{let a=rn();return [`Two sides are both ${a} and their included angle is 60°. Find the third side.`,a,'Use c²=a²+b²−2ab cos C.',`c²=2(${a*a})−2(${a*a})(1/2)=${a*a}; c=${a}.`]});

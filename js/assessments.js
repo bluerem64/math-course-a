@@ -1,8 +1,38 @@
 let TI;
 
-const mk=(gs,n)=>{if(!gs.length)return [];gs=sh(gs);return Array.from({length:n},(_,i)=>G[gs[i%gs.length]]())};
-const unitQuestions=(u,n)=>{let lessons=sh(u.L);return sh(Array.from({length:n},(_,i)=>{let l=lessons[i%lessons.length];return G[pick(l.g)]()}))};
-const finalQuestions=(k,n=40)=>{let units=sh(COURSES[k].units);let base=Math.floor(n/units.length),extra=n%units.length;return sh(units.flatMap((u,i)=>unitQuestions(u,base+(i<extra?1:0))))};
+// Give each lesson a turn, then use the remaining pools when a lesson runs
+// out of distinct prompts. A draw cap also bounds work for fixed generators.
+function distinctQuestions(pools, count, seen = new Set()) {
+  let active = sh(pools.filter(pool => pool.length));
+  const selected = [];
+  while (active.length && selected.length < count) {
+    const next = [];
+    for (const pool of active) {
+      for (let draw = 0; draw < 24; draw++) {
+        const question = G[pick(pool)]();
+        if (seen.has(question.q)) continue;
+        seen.add(question.q);
+        selected.push(question);
+        next.push(pool);
+        break;
+      }
+      if (selected.length === count) break;
+    }
+    active = next;
+  }
+  return sh(selected);
+}
+
+const mk = (generators, count) => distinctQuestions(generators.map(id => [id]), count);
+const unitQuestions = (unit, count, seen) => distinctQuestions(unit.L.map(lesson => lesson.g), count, seen);
+
+function finalQuestions(key, count = 40) {
+  const units = sh(COURSES[key].units);
+  const quota = Math.floor(count / units.length);
+  const extra = count % units.length;
+  const seen = new Set();
+  return sh(units.flatMap((unit, i) => unitQuestions(unit, quota + Number(i < extra), seen)));
+}
 
 const body=(q,i)=>q.t=='num'?`<p><input aria-label="Answer" placeholder="Your answer"></p>`:q.ch.map((c,j)=>`<label><input type="${q.t=='mc'?'radio':'checkbox'}" name="r${i}" value="${j}"> <span>${M(c)}</span></label>`).join('');
 function val(q,i){
@@ -19,6 +49,10 @@ function val(q,i){
 const ok=(q,v)=>v==null?false:q.t=='mc'?v==q.a:q.t=='multi'?v.length==q.a.length&&q.a.every(x=>v.includes(x)):Math.abs(v-q.a)<1e-6;
 const ans=q=>q.t=='mc'?q.ch[q.a]:q.t=='multi'?q.a.map(i=>q.ch[i]).join(', '):q.a;
 function quiz(el,qs,mode,cb){
+  if (!qs.length) {
+    el.textContent = 'No questions are available for this activity.';
+    return;
+  }
   let st=qs.map(()=>null);
   el.innerHTML=qs.map((q,i)=>`<div class="card q" id="q${i}"><b>${i+1}.</b> ${M(q.q)}${body(q,i)}${mode=='l'?`<div class="row"><button onclick="chk(${i})">Check</button><button class="ghost" onclick="hnt(${i})">Hint</button></div>`:''}<div class="fb" id="fb${i}" aria-live="polite"></div></div>`).join('')+`<button id="fin">${mode=='x'?'Submit exam':'Finish'}</button><div id="res"></div>`;
   window.chk=i=>{
@@ -44,6 +78,10 @@ function bindAssessment(v,k,i){
   if(v=='p')quiz($('#qz'),unitQuestions(COURSES[k].units[i],12),'l');
   if(v=='x'||v=='f')$('#go').onclick=()=>{
     let f=v=='f',qs=f?finalQuestions(k,40):unitQuestions(COURSES[k].units[i],15);
+    if (qs.length < (f ? 40 : 15)) {
+      $('#qz').textContent = 'A full set of distinct questions could not be prepared. Select Start exam to try again.';
+      return;
+    }
     if($('#tm').checked){
       let t=(f?60:20)*60;
       $('#tmr').textContent=Math.floor(t/60)+':00';
