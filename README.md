@@ -16,6 +16,5 @@
 | Site styling and lab styling | `css/site.css` and `css/math-labs.css` |
 | Header, footer, and the script load order | `index.html` |
 
-For a focused AI edit, give the assistant the affected path and the lesson or feature name. For example, “In `courses/precalculus.js`, check the worked example in Radian measure and arc length.”
 
 The site runs on GitHub Pages as static files. To preview locally, run `python3 -m http.server 8000` from the repository root and visit `http://localhost:8000`.
