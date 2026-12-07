@@ -9,13 +9,16 @@ function videoBlock(lesson) {
  const file = location.protocol === "file:";
  const player = file
   ? '<a class="video-cover" href="'+watchUrl+'" target="_blank" rel="noopener noreferrer">'+playIcon+'<span>Watch on YouTube</span></a>'
-  : '<div class="video-online"><div class="video-frame"><button type="button" class="video-cover" data-youtube-id="'+clip.id+'" data-clip-title="'+title+'">'+playIcon+'<span>Play video</span></button></div><a class="link video-external" href="'+watchUrl+'" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div>';
+  : '<div class="video-online"><div class="video-frame"><button type="button" class="video-cover" data-youtube-id="'+clip.id+'" data-clip-title="'+title+'">'+playIcon+'<span>Play video</span></button></div>'
+   + '<div class="video-controls"><button type="button" class="small-button" data-close-video hidden>Close video</button><a class="link video-external" href="'+watchUrl+'" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div></div>';
  return '<section class="lesson-block lesson-media" aria-label="Mathwise video"><div><div class="eyebrow">'+ico("play")+'Mathwise video</div><h2 class="subheading">'+title+'</h2><p class="muted">Internet access required.</p></div>'+player+'</section>';
 }
 
 function mountLessonVideo() {
  const cover = main.querySelector("[data-youtube-id]");
  if (!cover) return;
+ const frame = cover.parentElement;
+ const close = main.querySelector("[data-close-video]");
  cover.onclick = () => {
   const iframe = document.createElement("iframe");
   iframe.src = "https://www.youtube-nocookie.com/embed/" + cover.dataset.youtubeId + "?autoplay=1";
@@ -23,7 +26,13 @@ function mountLessonVideo() {
   iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   iframe.allowFullscreen = true;
   cover.replaceWith(iframe);
+  close.hidden = false;
   iframe.focus();
+ };
+ close.onclick = () => {
+  frame.replaceChildren(cover);
+  close.hidden = true;
+  cover.focus();
  };
 }
 function lessonPage(c,u,l){
