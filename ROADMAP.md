@@ -2,6 +2,7 @@
 
 ## Completed
 
+- All Academy units, lessons, practice tests, and unit exams are open in any order. Passing every unit exam still unlocks the final.
 - Practice and exam attempts avoid repeated question prompts. Finals draw a balanced share of questions from every unit.
 - The Precalculus trigonometric identities unit has question variants for quadrant signs, double angles, and solutions on an interval.
 - Automated assessment tests cover every unit and final, bounded sampling for fixed generators, and the new trigonometry answers. Run them locally with `node --test tests/assessment-questions.test.cjs`.
