@@ -8,7 +8,7 @@
 | Geometry lessons, practice questions, and videos | `courses/geometry.js` |
 | Algebra 2 lessons, practice questions, and videos | `courses/algebra-2.js` |
 | Precalculus lessons, practice questions, and videos | `courses/precalculus.js` |
-| Page layouts, lesson search, and links to walkthroughs | `js/views.js` |
+| Page layouts and lesson search | `js/views.js` |
 | Quiz scoring, timed exams, and results | `js/assessments.js` |
 | Certificate display, printing, and downloads | `js/certificates.js` |
 | Interactive labs and lesson activities | `js/math-labs.js` and `js/activities.js` |
