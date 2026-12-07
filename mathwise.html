@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathwise · Online Math Courses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/math-labs.css">
+<link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a class="logo" href="#/">Mathwise</a>
+    <select id="cs" aria-label="Courses"></select>
+    <a href="#/courses">Catalog</a>
+    <a href="#/labs">Labs</a>
+    <a href="#/progress">Progress</a>
+    <span class="sp"></span>
+    <span id="pg" class="badge" title="Units passed"></span>
+    <a href="#/support">Support</a>
+    <button class="ghost" id="th" aria-label="Toggle dark mode">🌙 Theme</button>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <div>Need technical support or have questions about a course? <a href="mailto:monkey52650@gmail.com?subject=Math%20Course%20Support">Email monkey52650@gmail.com</a></div>
+  <button class="ghost" id="rs">Reset progress</button>
+</footer>
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./js/shared.js"></script>
+<script src="./courses/shared.js"></script>
+<script src="./courses/algebra-1.js"></script>
+<script src="./courses/geometry.js"></script>
+<script src="./courses/algebra-2.js"></script>
+<script src="./courses/precalculus.js"></script>
+<script src="./js/math-labs.js"></script>
+<script src="./js/activities.js"></script>
+<script src="./js/assessments.js"></script>
+<script src="./js/certificates.js"></script>
+<script src="./js/views.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

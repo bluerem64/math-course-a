@@ -1,47 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mathwise · Online Math Courses</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/math-labs.css">
-<link rel="stylesheet" href="./css/site.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Learn Algebra 1, Geometry, Algebra 2, and Precalculus with guided lessons, interactive math labs, and self-paced assessments at Axis Academy.">
+<title>Axis Academy · Your math learning hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c765d'/%3E%3Cpath d='m6 21 9-14 11 14h-5l-6-8-5 8z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./academy/css/site.css">
+<link rel="stylesheet" href="./academy/css/tests.css">
+<link rel="stylesheet" href="./academy/css/labs.css">
 </head>
 <body>
-<header>
-  <div class="nav-inner">
-    <a class="logo" href="#/">Mathwise</a>
-    <select id="cs" aria-label="Courses"></select>
-    <a href="#/courses">Catalog</a>
-    <a href="#/labs">Labs</a>
-    <a href="#/progress">Progress</a>
-    <span class="sp"></span>
-    <span id="pg" class="badge" title="Units passed"></span>
-    <a href="#/support">Support</a>
-    <button class="ghost" id="th" aria-label="Toggle dark mode">🌙 Theme</button>
-  </div>
-</header>
-<main id="app" tabindex="-1"></main>
-<footer>
-  <div>Need technical support or have questions about a course? <a href="mailto:monkey52650@gmail.com?subject=Math%20Course%20Support">Email monkey52650@gmail.com</a></div>
-  <button class="ghost" id="rs">Reset progress</button>
-</footer>
-<dialog id="dlg"></dialog>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="./js/shared.js"></script>
-<script src="./courses/shared.js"></script>
-<script src="./courses/algebra-1.js"></script>
-<script src="./courses/geometry.js"></script>
-<script src="./courses/algebra-2.js"></script>
-<script src="./courses/precalculus.js"></script>
-<script src="./js/math-labs.js"></script>
-<script src="./js/activities.js"></script>
-<script src="./js/assessments.js"></script>
-<script src="./js/certificates.js"></script>
-<script src="./js/views.js"></script>
-<script src="./js/app.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="topbar"></header>
+<main id="main" tabindex="-1"></main>
+<footer id="site-footer"></footer>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title"><form method="dialog"><div class="dialog-icon" id="dialog-icon"></div><h2 id="confirm-title">Reset your progress?</h2><p>This clears your name, course progress, saved scores, and certificates on this device. The courses will stay available.</p><div class="button-row"><button class="button" value="cancel" autofocus>Keep progress</button><button class="button danger" value="reset">Reset progress</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="asset-data" type="application/json">{"hero": "./academy/media/geometry-studio.webp", "algebra1": "./academy/media/algebra1.webp", "geometry": "./academy/media/geometry.webp", "algebra2": "./academy/media/algebra2.webp", "precalculus": "./academy/media/precalculus.webp"}</script>
+<script defer src="./academy/courses/algebra1.js"></script>
+<script defer src="./academy/courses/geometry.js"></script>
+<script defer src="./academy/courses/algebra2.js"></script>
+<script defer src="./academy/courses/precalculus.js"></script>
+<script defer src="./academy/js/base.js"></script>
+<script defer src="./academy/js/labs.js"></script>
+<script defer src="./academy/js/assess.js"></script>
+<script defer src="./academy/js/activities.js"></script>
+<script defer src="./academy/js/views.js"></script>
+<script defer src="./academy/js/download.js" data-offline-omit></script>
 </body>
 </html>

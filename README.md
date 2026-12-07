@@ -1,6 +1,23 @@
-# I made this for a school project. This is all open source, feel free to use this.
+# Axis Academy · Mathwise video library
 
-## Where to edit Mathwise
+The GitHub Pages entry point, `index.html`, uses the Axis Academy design and curriculum. The optional lesson videos are YouTube selections from the original Mathwise course files. Notes, worked examples, activities, and tests work without video playback.
+
+| To change | Open |
+| --- | --- |
+| Academy course content and Mathwise video selections | `academy/courses/` |
+| Academy layouts and navigation | `academy/js/base.js` and `academy/js/views.js` |
+| Quiz and exam behavior | `academy/js/assess.js` |
+| Interactive activities and math labs | `academy/js/activities.js` and `academy/js/labs.js` |
+| Academy styles | `academy/css/` |
+| Standalone HTML download | `academy/js/download.js` |
+
+Serve this directory with a static HTTP server to test the GitHub Pages entry point. The Academy's Download HTML screen packages the local assets for offline study. Video links need an internet connection.
+
+## Original Mathwise site
+
+`mathwise.html` preserves the original study interface and its own saved progress. Old Mathwise lesson links redirect there because the two curricula use different lesson numbers. Axis Academy stores its progress separately.
+
+### Original Mathwise files
 
 | To change | Open |
 | --- | --- |
