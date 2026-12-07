@@ -6,10 +6,93 @@ function shuffled(list,seed) {
  for(let i=result.length-1;i>0;i--){const j=Math.floor(next()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
  return result;
 }
+const vulgarFractions = {
+ "¼": 1/4, "½": 1/2, "¾": 3/4, "⅐": 1/7, "⅑": 1/9, "⅒": 1/10,
+ "⅓": 1/3, "⅔": 2/3, "⅕": 1/5, "⅖": 2/5, "⅗": 3/5, "⅘": 4/5,
+ "⅙": 1/6, "⅚": 5/6, "⅛": 1/8, "⅜": 3/8, "⅝": 5/8, "⅞": 7/8,
+};
+
 function numeric(value) {
+ const answer = String(value ?? "").trim();
+ // This also bounds token count and recursion through parentheses and powers.
+ if (answer.length > 128) return NaN;
+ const source = answer.replace(/^(?:[a-z]\s*=|\$)\s*/i, "")
+  .replace(/[−–]/g, "-").replace(/[⁄∕÷]/g, "/").replace(/[×·]/g, "*");
+ const tokenPattern = /\s*(?:(?<mixedWhole>\d+)\s+(?<numerator>\d+)\s*\/\s*(?<denominator>\d+)|(?<vulgarWhole>\d+\s*)?(?<vulgar>[¼½¾⅐-⅞])|(?<decimal>(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)|(?<operator>[()+*/^-]))/iy;
+ const tokens = [];
+ while (tokenPattern.lastIndex < source.length) {
+  const match = tokenPattern.exec(source);
+  if (!match) return NaN;
+  const { mixedWhole, numerator, denominator, vulgarWhole, vulgar, decimal, operator } = match.groups;
+  if (operator) {
+   tokens.push(operator);
+   continue;
+  }
+  let number;
+  if (mixedWhole !== undefined) {
+   number = Number(mixedWhole) + Number(numerator) / Number(denominator);
+  } else if (vulgar) {
+   number = Number(vulgarWhole ?? 0) + vulgarFractions[vulgar];
+  } else {
+   number = Number(decimal.replaceAll(",", ""));
+  }
+  if (!Number.isFinite(number)) return NaN;
+  tokens.push(number);
+ }
+
+ let next = 0;
+ function primary() {
+  const token = tokens[next++];
+  if (typeof token === "number") return token;
+  if (token !== "(") return NaN;
+  const inside = sum();
+  return tokens[next++] === ")" ? inside : NaN;
+ }
+
+ function signedPower() {
+  let sign = 1;
+  if (tokens[next] === "+" || tokens[next] === "-") {
+   if (tokens[next++] === "-") sign = -1;
+  }
+  const base = primary();
+  if (tokens[next] !== "^") return sign * base;
+  next++;
+  // Powers bind before a leading sign and associate from right to left.
+  const exponent = signedPower();
+  if (!Number.isFinite(base) || !Number.isFinite(exponent)) return NaN;
+  const power = base ** exponent;
+  return Number.isFinite(power) ? sign * power : NaN;
+ }
+
+ function product() {
+  let result = signedPower();
+  while (tokens[next] === "*" || tokens[next] === "/") {
+   const operator = tokens[next++];
+   const right = signedPower();
+   result = operator === "*" ? result * right : result / right;
+   if (!Number.isFinite(result)) return NaN;
+  }
+  return result;
+ }
+
+ function sum() {
+  let result = product();
+  while (tokens[next] === "+" || tokens[next] === "-") {
+   const operator = tokens[next++];
+   const right = product();
+   result = operator === "+" ? result + right : result - right;
+   if (!Number.isFinite(result)) return NaN;
+  }
+  return result;
+ }
+
+ const result = sum();
+ return next === tokens.length && Number.isFinite(result) ? result : NaN;
+}
+// Older completed attempts stored a score without storing each answer's grade.
+function legacyNumeric(value) {
  let s=String(value??"").trim().toLowerCase().replace(/[−–]/g,"-").replace(/⁄/g,"/").replace(/^(?:[a-z]\s*=\s*|\$)/,"");
- const unicode={"½":".5","¼":".25","¾":".75","⅓":String(1/3).slice(1),"⅔":String(2/3).slice(1),"⅛":".125","⅜":".375","⅝":".625","⅞":".875"};
- s=s.replace(/[½¼¾⅓⅔⅛⅜⅝⅞]/g,x=>unicode[x]);
+ s=s.replace(/[½¼¾⅓⅔⅛⅜⅝⅞]/g,x=>String(vulgarFractions[x]).slice(1));
  if(/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,"");
  let m=s.match(/^([-+]?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
  if(m&&Number(m[4])!==0)return (m[1]==="-"?-1:1)*(Number(m[2])+Number(m[3])/Number(m[4]));
@@ -18,16 +101,25 @@ function numeric(value) {
  if(!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/.test(s))return NaN;
  return Number(s);
 }
-function sameAnswer(q,a){
+function sameAnswer(q,a,parseNumber=numeric){
  if(q.type==="numeric"){
-  const n=numeric(a),target=Number(q.answer);return Number.isFinite(n)&&Math.abs(n-target)<=(q.tolerance??1e-5)*Math.max(1,Math.abs(target))+1e-10;
+  const n=parseNumber(a),target=Number(q.answer);return Number.isFinite(n)&&Math.abs(n-target)<=(q.tolerance??1e-5)*Math.max(1,Math.abs(target))+1e-10;
  }
  if(q.type==="order")return Array.isArray(a)&&a.length===q.answer.length&&a.every((v,i)=>v===q.answer[i]);
  if(q.type==="multi")return Array.isArray(a)&&a.length===q.answer.length&&q.answer.every(v=>a.includes(v));
  if(q.type==="short"){const norm=s=>String(s).trim().toLowerCase().replace(/[−–]/g,"-").replace(/[\s,.!?]+/g,"");return [q.answer,...(q.accept||[])].some(x=>norm(a)===norm(x))}
  return a===q.answer;
 }
-function hasAnswer(q,a){if(q.type==="order")return Array.isArray(a)&&a.length===q.options.length;if(q.type==="multi")return Array.isArray(a)&&a.length>0;return typeof a==="string"&&a.trim()!==""}
+const numericAnswerFormat = "Use a number, a fraction like 3/4, or a calculation like (1 + 2)/4.";
+const numericAnswerFeedback = "Check the format and arithmetic. " + numericAnswerFormat;
+
+function responseIssue(q,a) {
+ if(q.type==="order")return Array.isArray(a)&&a.length===q.options.length ? "" : "incomplete";
+ if(q.type==="multi")return Array.isArray(a)&&a.length>0 ? "" : "incomplete";
+ if(typeof a!=="string"||a.trim()==="")return "incomplete";
+ return q.type==="numeric"&&!Number.isFinite(numeric(a)) ? "invalid" : "";
+}
+function hasAnswer(q,a){return !responseIssue(q,a)}
 function answerLabel(a){return Array.isArray(a)?a.join(" · "):String(a??"Unanswered")}
 function solution(q){return '<strong>Correct answer · '+esc(answerLabel(q.answerDisplay??q.answer))+'</strong><ol>'+q.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>'}
 let clearAttemptClock=null;
@@ -76,7 +168,8 @@ function mountAssessment(target,c,mode,u,l) {
  function finish(expired=false){
   if(a.done)return;
   a.done=true;a.expired=expired;a.finished=new Date().toISOString();
-  let correct=0;a.ids.forEach((id,i)=>{if(sameAnswer(choicesById.get(id),a.answers[i]))correct++});
+  a.correctAnswers=a.ids.map((id,i)=>sameAnswer(choicesById.get(id),a.answers[i]));
+  const correct=a.correctAnswers.filter(Boolean).length;
   a.correct=correct;a.score=Math.round(1000*correct/count)/10;a.passed=correct*5>=count*4;
   const best=Math.max(state.scores[key]?.best??0,a.score);
   state.scores[key]={best,last:a.score,when:a.finished};
@@ -85,7 +178,7 @@ function mountAssessment(target,c,mode,u,l) {
  }
  function results(missedOnly=false){
   const qs=a.ids.map(id=>choicesById.get(id));
-  const wrong=qs.map((q,i)=>!sameAnswer(q,a.answers[i])),topics=new Map();
+  const wrong=qs.map((q,i)=>!(a.correctAnswers?.[i]??sameAnswer(q,a.answers[i],legacyNumeric))),topics=new Map();
   qs.forEach((q,i)=>{const t=final?String(q.topic[0]):q.topic.join(".");const s=topics.get(t)||{ok:0,total:0,topic:q.topic};s.total++;s.ok+=!wrong[i];topics.set(t,s)});
   let action="";
   if(mode==="practice")action=button("Take unit exam",testUrl("exam",c,u),"file",true);
@@ -108,7 +201,8 @@ function mountAssessment(target,c,mode,u,l) {
   const answered=a.ids.reduce((s,id,n)=>s+Number(practice?a.checked[n]:hasAnswer(choicesById.get(id),a.answers[n])),0);
   let fields='';
   if(q.type==="numeric"||q.type==="short"){
-   fields='<label for="response-'+key.replaceAll(".","-")+'" class="micro">Your answer</label><input id="response-'+key.replaceAll(".","-")+'" class="answer-input text-answer" type="text" autocomplete="off" '+(locked?'disabled':'')+' value="'+esc(value||"")+'"><span class="micro">'+(q.type==="numeric"?'Use a number, decimal, or fraction.':'Enter a word or short expression.')+'</span>';
+   const responseId="response-"+key.replaceAll(".","-");
+   fields='<label for="'+responseId+'" class="micro">Your answer</label><input id="'+responseId+'" aria-describedby="'+responseId+'-format" class="answer-input text-answer" type="text" autocomplete="off" '+(locked?'disabled':'')+' value="'+esc(value||"")+'"><span id="'+responseId+'-format" class="micro">'+(q.type==="numeric"?numericAnswerFormat:'Enter a word or short expression.')+'</span>';
   }else if(q.type==="order"){
    const seq=Array.isArray(value)?value:[];
    fields='<p class="micro">Choose the steps in order. Undo removes the most recent step.</p><ol class="ordered-seq">'+seq.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><div class="order-bank">'+opts.map((s,j)=>'<button type="button" class="order-tile" data-order="'+j+'" '+(locked||seq.includes(s)?'disabled':'')+'>'+esc(s)+'</button>').join("")+'</div><div><button type="button" class="small-button undo-order" '+(locked||!seq.length?'disabled':'')+'>Undo last step</button></div>';
@@ -138,10 +232,23 @@ function mountAssessment(target,c,mode,u,l) {
   });
   attach(".prev-q","click",()=>{if(i>0)move(i-1)});
   attach(".forward","click",()=>{
-   if(practice&&!locked){if(!hasAnswer(q,a.answers[i])){note("Complete your answer before checking it.");return}a.checked[i]=true;saveAttempt();draw();focus(".feedback");return}
+   if(practice&&!locked){
+    const issue=responseIssue(q,a.answers[i]);
+    if(issue){
+     note(issue==="invalid"?numericAnswerFeedback:"Complete your answer before checking it.");
+     if(issue==="invalid")focus(".text-answer");
+     return;
+    }
+    a.checked[i]=true;saveAttempt();draw();focus(".feedback");return;
+   }
    if(i<count-1){move(i+1);return}
    const missing=a.ids.findIndex((id,n)=>practice?!a.checked[n]:!hasAnswer(choicesById.get(id),a.answers[n]));
-   if(missing>=0){move(missing,"Answer this question before submitting.");return}finish()
+   if(missing>=0){
+    const issue=responseIssue(choicesById.get(a.ids[missing]),a.answers[missing]);
+    move(missing,issue==="invalid"?numericAnswerFeedback:"Answer this question before submitting.");
+    return;
+   }
+   finish();
   });
   if(a.deadline){const remaining=Math.max(0,Math.ceil((a.deadline-Date.now())/1000));target.querySelector(".clock-readout").textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0")+" remaining"}
  }

@@ -46,6 +46,7 @@ function mountActivity(target,c,u,l){
  const checked=new Set();
  target.querySelectorAll("[data-verify]").forEach(b=>{b.onclick=()=>{const i=+b.dataset.verify,q=act.steps[i],val=target.querySelector('[data-value="'+i+'"]'),f=b.closest(".activity-step").querySelector(".feedback");
   if(i>0&&!checked.has(i-1)){f.className="feedback warn";f.textContent="Finish the previous step first.";return}
+  if(responseIssue(q,val.value)==="invalid"){f.className="feedback warn";f.textContent=numericAnswerFeedback;return}
   const ok=sameAnswer(q,val.value);f.className="feedback "+(ok?"":"warn");f.textContent=ok?"Correct. "+q.steps[q.steps.length-1]:q.hint;
   if(ok){checked.add(i);val.disabled=true;b.disabled=true;if(checked.size===act.steps.length)done()}
  }});
