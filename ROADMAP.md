@@ -14,3 +14,7 @@
 4. Improve course navigation, keyboard and screen-reader support, and responsive layouts. Add browser checks for progress, assessment submission, and certificates.
 5. Add concept mastery, bookmarks, and a targeted review queue. Label certificates as Mathwise completion certificates.
 6. Consider additional courses after the four existing courses meet the curriculum and reliability goals.
+
+## Website design
+
+- The GitHub Pages homepage uses the Axis Academy design and curriculum, with Mathwise as the sole video source. The existing Mathwise study routes are available through `mathwise.html`.
