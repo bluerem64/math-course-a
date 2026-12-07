@@ -17,4 +17,3 @@
 | Header, footer, and the script load order | `index.html` |
 
 
-The site runs on GitHub Pages as static files. To preview locally, run `python3 -m http.server 8000` from the repository root and visit `http://localhost:8000`.
