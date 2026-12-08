@@ -2,7 +2,7 @@
 
 ## Completed
 
-- Academy numeric assessments accept equivalent numbers, fractions, and closed arithmetic. Format feedback keeps malformed entries editable before grading.
+- Academy numeric assessments accept equivalent numbers, fractions, and closed arithmetic. Format feedback keeps malformed entries editable before grading. Grouped mixed fractions such as `1,000½` are supported.
 - All Academy units, lessons, practice tests, and unit exams are open in any order. Passing every unit exam still unlocks the final.
 - Practice and exam attempts avoid repeated question prompts. Finals draw a balanced share of questions from every unit.
 - The Precalculus trigonometric identities unit has question variants for quadrant signs, double angles, and solutions on an interval.

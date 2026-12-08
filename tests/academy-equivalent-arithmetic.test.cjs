@@ -28,11 +28,23 @@ test('Academy accepts equivalent arithmetic and its existing numeric formats', (
   assert.equal(sameAnswer({ type: 'numeric', answer: 0.75 }, '1/2'), false);
 });
 
+test('Academy accepts grouped whole parts in mixed fractions', () => {
+  const { numeric, sameAnswer } = loadAssessment();
+  assert.equal(numeric('1,000½'), 1000.5);
+  assert.equal(numeric('−1,000⅓'), -(1000 + 1/3));
+  assert.equal(numeric('1,000 ½'), 1000.5);
+  assert.equal(numeric('12,345,678 3/4'), 12345678.75);
+  assert.equal(numeric('2 × 1,000 1⁄2'), 2001);
+  assert.equal(numeric('−1,000½^2'), -(1000.5 ** 2));
+  assert.equal(sameAnswer({ type: 'numeric', answer: 7 }, '1,000½ - 993.5'), true);
+});
+
 test('Academy rejects malformed, oversized, and nonfinite numeric calculations', () => {
   const { numeric } = loadAssessment();
   const invalid = [
     '', 'x=', '2x', '1 + alert(1)', 'x = y = 1', '2(3)', '(2) 3', '½½', '2.5½',
-    '12,34', '1,000,20', '1 +', '()', '((2)+3', '2^', '2 ** 3', '2 1/0',
+    '12,34', '1,000,20', '1,00½', '1,000,20 1/2', '1,000.5½', '1,000 1/0',
+    '1 +', '()', '((2)+3', '2^', '2 ** 3', '2 1/0',
     '1/0', '0/(1/0)', '(1e309)^0', '(1e308+1e308)^0', '(1e308*1e308)^0',
     '((-1)^0.5)^0', '1' + '+1'.repeat(64), '('.repeat(64) + '1' + ')'.repeat(64),
   ];
