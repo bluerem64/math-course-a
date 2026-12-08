@@ -2,6 +2,7 @@
 
 ## Completed
 
+- Step-by-step activities return keyboard focus to the answer when it needs correction and move focus to the next step after a correct answer.
 - Academy numeric assessments accept equivalent numbers, fractions, and closed arithmetic. Format feedback keeps malformed entries editable before grading. Grouped mixed fractions such as `1,000½` are supported.
 - All Academy units, lessons, practice tests, and unit exams are open in any order. Passing every unit exam still unlocks the final.
 - Practice and exam attempts avoid repeated question prompts. Finals draw a balanced share of questions from every unit.
