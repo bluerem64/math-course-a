@@ -49,15 +49,33 @@ function mountActivity(target,c,u,l){
   const control=q.options
    ?'<select aria-label="'+esc(q.label)+'" data-value="'+i+'"><option value="">Choose an answer</option>'+shuffled(q.options,q.label).map(x=>'<option>'+esc(x)+'</option>').join("")+'</select>'
    :'<input type="text" aria-label="'+esc(q.label)+'"'+description+' class="answer-input" data-value="'+i+'" autocomplete="off">';
-  return '<div class="activity-step"><label><strong>Step '+(i+1)+'</strong> '+esc(q.label)+'</label><div class="button-row" style="margin-top:5px">'+control+'<button class="small-button" data-verify="'+i+'">Check step</button></div>'+
-   (showFormat?'<p id="'+formatId+'" class="micro">'+esc(numericAnswerFormat(q))+'</p>':'')+'<p class="feedback" role="status"></p></div>';
+  return '<div class="activity-step"><label><strong>Step '+(i+1)+'</strong> '+esc(q.label)+'</label><div class="button-row" style="margin-top:5px">'+control+'<button type="button" class="small-button" data-verify="'+i+'">Check step</button></div>'+
+   (showFormat?'<p id="'+formatId+'" class="micro">'+esc(numericAnswerFormat(q))+'</p>':'')+'<p class="feedback" role="status" tabindex="-1"></p></div>';
  }).join("");
  target.innerHTML='<h3>'+esc(act.title)+'</h3><p>'+esc(act.prompt)+'</p><div class="steps-fields">'+fields+'</div>';
  const checked=new Set();
- target.querySelectorAll("[data-verify]").forEach(b=>{b.onclick=()=>{const i=+b.dataset.verify,q=act.steps[i],val=target.querySelector('[data-value="'+i+'"]'),f=b.closest(".activity-step").querySelector(".feedback");
-  if(i>0&&!checked.has(i-1)){f.className="feedback warn";f.textContent="Finish the previous step first.";return}
-  if(responseIssue(q,val.value)==="invalid"){f.className="feedback warn";f.textContent=numericAnswerFeedback(q);return}
+ const answerControl=i=>target.querySelector('[data-value="'+i+'"]');
+ function focusStep(element){
+  element.focus({preventScroll:true});
+  element.scrollIntoView?.({block:"nearest",inline:"nearest"});
+ }
+ target.querySelectorAll("[data-verify]").forEach(b=>{b.onclick=()=>{const i=+b.dataset.verify,q=act.steps[i],val=answerControl(i),f=b.closest(".activity-step").querySelector(".feedback");
+  if(i>0&&!checked.has(i-1)){
+   f.className="feedback warn";f.textContent="Finish the previous step first.";
+   focusStep(answerControl(checked.size));
+   return;
+  }
+  if(responseIssue(q,val.value)==="invalid"){
+   f.className="feedback warn";f.textContent=numericAnswerFeedback(q);
+   focusStep(val);
+   return;
+  }
   const ok=sameAnswer(q,val.value);f.className="feedback "+(ok?"":"warn");f.textContent=ok?"Correct. "+q.steps[q.steps.length-1]:q.hint;
-  if(ok){checked.add(i);val.disabled=true;b.disabled=true;if(checked.size===act.steps.length)done()}
+  if(!ok){focusStep(val);return}
+  checked.add(i);val.disabled=true;b.disabled=true;
+  if(checked.size===act.steps.length){
+   done();
+   focusStep(f);
+  }else focusStep(answerControl(i+1));
  }});
 }

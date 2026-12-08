@@ -59,35 +59,100 @@ test('questions that were not changed keep the global tolerance', () => {
   assert.equal(sameAnswer(q, '3.43'), false);
 });
 
-test('the angle-bisector activity describes its fraction entry and allows correction', () => {
-  const format = 'Use an exact fraction or a decimal rounded to 4 places.';
+function openGeometryActivity(unit, lesson, values) {
   const state = { activities: {} };
-  const activityContext = vm.createContext({ state, esc: String, lid: (course, unit, lesson) => `${course.id}.${unit}.${lesson}`, save() {} });
+  let focused;
+  let saves = 0;
+  const activityContext = vm.createContext({
+    state, esc: String, lid: (course, u, l) => `${course.id}.${u}.${l}`, save() { saves++; },
+  });
   for (const file of ['js/assess.js', 'js/activities.js']) {
     vm.runInContext(readFileSync(join(academy, file), 'utf8'), activityContext);
   }
-  const inputs = [{ value: '2/0' }, { value: '21' }, { value: '35' }];
-  const feedback = inputs.map(() => ({}));
+  function focusable() {
+    return {
+      disabled: false,
+      focus(options) {
+        assert.equal(this.disabled, false);
+        assert.equal(options.preventScroll, true);
+        focused = this;
+      },
+      scrollIntoView(options) { assert.equal(options.block, 'nearest'); },
+    };
+  }
+  const inputs = values.map(value => ({ ...focusable(), value }));
+  const feedback = inputs.map(focusable);
   const buttons = feedback.map((status, i) => ({
-    dataset: { verify: String(i) }, closest: () => ({ querySelector: () => status }),
+    ...focusable(), dataset: { verify: String(i) }, closest: () => ({ querySelector: () => status }),
   }));
   const target = {
     querySelector: selector => inputs[Number(selector.match(/\d+/)[0])],
     querySelectorAll: () => buttons,
   };
-  activityContext.mountActivity(target, courses.geometry, 5, 2);
+  activityContext.mountActivity(target, courses.geometry, unit, lesson);
+  return {
+    target, state, inputs, feedback, buttons,
+    get focused() { return focused; },
+    get saves() { return saves; },
+    check(i) { focused = buttons[i]; buttons[i].onclick(); },
+  };
+}
+
+test('the angle-bisector activity describes its fraction entry and allows correction', () => {
+  const format = 'Use an exact fraction or a decimal rounded to 4 places.';
+  const activity = openGeometryActivity(5, 2, ['2/0', '21', '35']);
+  const { target, state, inputs, feedback } = activity;
   const [, id] = target.innerHTML.match(/aria-describedby="([^"]+)"[^>]*data-value="0"/);
   assert.ok(target.innerHTML.includes(`<p id="${id}" class="micro">${format}</p>`));
   assert.equal(target.innerHTML.match(/aria-describedby=/g).length, 1);
   assert.doesNotMatch(target.innerHTML, /2\/3|0\.6667/);
 
-  buttons[0].onclick();
+  activity.check(0);
   assert.equal(feedback[0].textContent, 'Check the format and arithmetic. ' + format);
-  assert.equal(inputs[0].disabled, undefined);
+  assert.equal(inputs[0].disabled, false);
+  assert.equal(activity.focused, inputs[0]);
   inputs[0].value = '0.6667';
-  buttons[0].onclick();
+  activity.check(0);
   assert.match(feedback[0].textContent, /^Correct\./);
-  buttons[1].onclick();
-  buttons[2].onclick();
+  activity.check(1);
+  activity.check(2);
   assert.equal(state.activities['geometry.5.2'], true);
+});
+
+test('stepped activities focus the next action after each check', () => {
+  const activity = openGeometryActivity(0, 1, ['5', 'No', '6']);
+  const { target, state, inputs, feedback, buttons } = activity;
+  assert.match(target.innerHTML, /<button type="button"[^>]+data-verify="0">Check step<\/button>/);
+  assert.match(target.innerHTML, /<select [^>]+data-value="1">/);
+  assert.match(target.innerHTML, /class="feedback" role="status" tabindex="-1"/);
+
+  activity.check(2);
+  assert.equal(feedback[2].textContent, 'Finish the previous step first.');
+  assert.equal(activity.focused, inputs[0]);
+
+  activity.check(0);
+  assert.equal(activity.focused, inputs[0]);
+  assert.equal(buttons[0].disabled, false);
+  inputs[0].value = '6';
+  activity.check(0);
+  assert.equal(inputs[0].disabled, true);
+  assert.equal(buttons[0].disabled, true);
+  assert.equal(activity.focused, inputs[1]);
+
+  activity.check(2);
+  assert.equal(activity.focused, inputs[1]);
+  activity.check(1);
+  assert.equal(activity.focused, inputs[1]);
+  assert.equal(buttons[1].disabled, false);
+  inputs[1].value = 'Yes';
+  activity.check(1);
+  assert.equal(activity.focused, inputs[2]);
+  assert.equal(activity.saves, 0);
+
+  activity.check(2);
+  assert.equal(activity.focused, feedback[2]);
+  assert.match(feedback[2].textContent, /^Correct\./);
+  assert.equal(buttons[2].disabled, true);
+  assert.equal(state.activities['geometry.0.1'], true);
+  assert.equal(activity.saves, 1);
 });
