@@ -44,6 +44,15 @@ function openAcademy() {
   return { run, visit };
 }
 
+function finalCard(dashboard) {
+  return dashboard.match(/<section class="panel"><h2>Course final<\/h2>.*?<\/section>/)?.[0] ?? '';
+}
+
+function remainingExamLinks(html) {
+  const list = html.match(/<ul aria-label="Remaining unit exams">(.*?)<\/ul>/)?.[1] ?? '';
+  return Array.from(list.matchAll(/href="([^"]+)"/g), ([, href]) => href);
+}
+
 test('fresh courses link to every unit assessment and lesson while keeping the final locked', () => {
   const { run, visit } = openAcademy();
   for (const { id, units } of run('courseList')) {
@@ -58,7 +67,13 @@ test('fresh courses link to every unit assessment and lesson while keeping the f
     assert.match(visit('#practice/' + lastUnit), /Start practice test/);
     assert.match(visit('#exam/' + lastUnit), /Start unit exam/);
     assert(!dashboard.includes(`href="#final/${id}"`));
-    assert.match(visit('#final/' + id), /Course final locked/);
+    const lockedFinal = visit('#final/' + id);
+    assert.match(lockedFinal, /Course final locked/);
+    assert.match(lockedFinal, /Return to course/);
+    for (const view of [finalCard(dashboard), lockedFinal]) {
+      assert(view.includes(`0 of ${units.length} unit exams passed`));
+      assert.deepEqual(remainingExamLinks(view), Array.from(units, (_, i) => `#exam/${id}/${i + 1}`));
+    }
   }
 });
 
@@ -92,10 +107,22 @@ test('out-of-order passes expand the first unpassed unit and offer the final onl
   dashboard = visit('#course/algebra1');
   assert.match(dashboard, /id="unit-2" open/);
   assert.doesNotMatch(dashboard, /href="#final\/algebra1"/);
-  assert.match(visit('#final/algebra1'), /Course final locked/);
+  const lockedFinal = visit('#final/algebra1');
+  assert.match(lockedFinal, /Course final locked/);
+  const unitCount = run('course.units.length');
+  for (const view of [finalCard(dashboard), lockedFinal]) {
+    assert(view.includes(`${unitCount - 1} of ${unitCount} unit exams passed`));
+    assert.deepEqual(remainingExamLinks(view), ['#exam/algebra1/2']);
+  }
+  const lockedCertificate = visit('#certificate/algebra1');
+  assert.match(lockedCertificate, /Certificate locked/);
+  assert.doesNotMatch(lockedCertificate, /Remaining unit exams/);
 
   run('recordPass(1)');
   assert.match(visit('#exam/algebra1/2'), /href="#final\/algebra1"[^>]*>.*Open course final/);
-  assert.match(visit('#course/algebra1'), /href="#final\/algebra1"/);
+  const ready = finalCard(visit('#course/algebra1'));
+  assert.match(ready, /href="#final\/algebra1"/);
+  assert(ready.includes(`${unitCount} of ${unitCount} unit exams passed`));
+  assert.doesNotMatch(ready, /Remaining unit exams/);
   assert.match(visit('#final/algebra1'), /Start final exam/);
 });
