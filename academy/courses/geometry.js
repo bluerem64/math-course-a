@@ -8952,6 +8952,7 @@ window.axisCourses.geometry = {
                 "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 16, AC = 24, and BD = 14. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
                 "answer": 0.6666666667,
                 "tolerance": 0.00005,
+                "decimalPlaces": 4,
                 "answerDisplay": "2/3 (about 0.6667)",
                 "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
                 "steps": [
@@ -9010,6 +9011,7 @@ window.axisCourses.geometry = {
               "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 10, AC = 15, and BD = 8. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
               "answer": 0.6666666667,
               "tolerance": 0.00005,
+              "decimalPlaces": 4,
               "answerDisplay": "2/3 (about 0.6667)",
               "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
               "steps": [
@@ -9508,6 +9510,7 @@ window.axisCourses.geometry = {
             "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 14, AC = 21, and BD = 12. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
             "answer": 0.6666666667,
             "tolerance": 0.00005,
+            "decimalPlaces": 4,
             "answerDisplay": "2/3 (about 0.6667)",
             "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
             "steps": [
@@ -9555,6 +9558,7 @@ window.axisCourses.geometry = {
             "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 18, AC = 27, and BD = 16. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
             "answer": 0.6666666667,
             "tolerance": 0.00005,
+            "decimalPlaces": 4,
             "answerDisplay": "2/3 (about 0.6667)",
             "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
             "steps": [
@@ -10166,6 +10170,7 @@ window.axisCourses.geometry = {
             "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 18, AC = 27, and BD = 16. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
             "answer": 0.6666666667,
             "tolerance": 0.00005,
+            "decimalPlaces": 4,
             "answerDisplay": "2/3 (about 0.6667)",
             "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
             "steps": [
@@ -10213,6 +10218,7 @@ window.axisCourses.geometry = {
             "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 22, AC = 33, and BD = 20. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
             "answer": 0.6666666667,
             "tolerance": 0.00005,
+            "decimalPlaces": 4,
             "answerDisplay": "2/3 (about 0.6667)",
             "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
             "steps": [
@@ -15013,6 +15019,7 @@ window.axisCourses.geometry = {
             "prompt": "Line AB passes through (0, 7) and (2, 19). Find the slope of a line perpendicular to AB. Give an exact fraction or a decimal rounded to 4 places.",
             "answer": -0.1666666667,
             "tolerance": 0.00005,
+            "decimalPlaces": 4,
             "answerDisplay": "-1/6 (about -0.1667)",
             "hint": "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
             "steps": [
@@ -15488,6 +15495,7 @@ window.axisCourses.geometry = {
             "prompt": "Line AB passes through (0, 7) and (2, 19). Find the slope of a line perpendicular to AB. Give an exact fraction or a decimal rounded to 4 places.",
             "answer": -0.1666666667,
             "tolerance": 0.00005,
+            "decimalPlaces": 4,
             "answerDisplay": "-1/6 (about -0.1667)",
             "hint": "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
             "steps": [
@@ -16383,6 +16391,7 @@ window.axisCourses.geometry = {
               "prompt": "A solid sphere has radius 2 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
               "answer": 10.6666666667,
               "tolerance": 0.000004687499999985352,
+              "decimalPlaces": 4,
               "answerDisplay": "32/3 (about 10.6667)",
               "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
               "steps": [
@@ -16930,6 +16939,7 @@ window.axisCourses.geometry = {
             "prompt": "A solid sphere has radius 5 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 166.6666666667,
             "tolerance": 2.9999999999994e-7,
+            "decimalPlaces": 4,
             "answerDisplay": "500/3 (about 166.6667)",
             "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
             "steps": [
@@ -17553,6 +17563,7 @@ window.axisCourses.geometry = {
             "prompt": "A solid sphere has radius 5 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 166.6666666667,
             "tolerance": 2.9999999999994e-7,
+            "decimalPlaces": 4,
             "answerDisplay": "500/3 (about 166.6667)",
             "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
             "steps": [
@@ -17600,6 +17611,7 @@ window.axisCourses.geometry = {
             "prompt": "A solid sphere has radius 7 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 457.3333333333,
             "tolerance": 1.0932944606414791e-7,
+            "decimalPlaces": 4,
             "answerDisplay": "1372/3 (about 457.3333)",
             "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
             "steps": [
@@ -22493,6 +22505,7 @@ window.axisCourses.geometry = {
         "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 20, AC = 30, and BD = 18. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
         "answer": 0.6666666667,
         "tolerance": 0.00005,
+        "decimalPlaces": 4,
         "answerDisplay": "2/3 (about 0.6667)",
         "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
         "steps": [
@@ -22540,6 +22553,7 @@ window.axisCourses.geometry = {
         "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 24, AC = 36, and BD = 22. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
         "answer": 0.6666666667,
         "tolerance": 0.00005,
+        "decimalPlaces": 4,
         "answerDisplay": "2/3 (about 0.6667)",
         "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
         "steps": [
@@ -24350,6 +24364,7 @@ window.axisCourses.geometry = {
         "prompt": "Line AB passes through (0, 8) and (2, 22). Find the slope of a line perpendicular to AB. Give an exact fraction or a decimal rounded to 4 places.",
         "answer": -0.1428571429,
         "tolerance": 0.00005,
+        "decimalPlaces": 4,
         "answerDisplay": "-1/7 (about -0.1429)",
         "hint": "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
         "steps": [
@@ -24397,6 +24412,7 @@ window.axisCourses.geometry = {
         "prompt": "Line AB passes through (0, 10) and (2, 28). Find the slope of a line perpendicular to AB. Give an exact fraction or a decimal rounded to 4 places.",
         "answer": -0.1111111111,
         "tolerance": 0.00005,
+        "decimalPlaces": 4,
         "answerDisplay": "-1/9 (about -0.1111)",
         "hint": "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
         "steps": [
@@ -25181,6 +25197,7 @@ window.axisCourses.geometry = {
         "prompt": "A solid sphere has radius 8 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
         "answer": 682.6666666667,
         "tolerance": 7.324218749999642e-8,
+        "decimalPlaces": 4,
         "answerDisplay": "2048/3 (about 682.6667)",
         "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
         "steps": [
