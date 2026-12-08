@@ -116,8 +116,12 @@ function sameAnswer(q,a,parseNumber=numeric){
  if(q.type==="short"){const norm=s=>String(s).trim().toLowerCase().replace(/[−–]/g,"-").replace(/[\s,.!?]+/g,"");return [q.answer,...(q.accept||[])].some(x=>norm(a)===norm(x))}
  return a===q.answer;
 }
-const numericAnswerFormat = "Use a number, a fraction like 3/4, or a calculation like (1 + 2)/4.";
-const numericAnswerFeedback = "Check the format and arithmetic. " + numericAnswerFormat;
+function numericAnswerFormat(q) {
+ const places=q.decimalPlaces;
+ if(places===undefined)return "Use a number, a fraction like 3/4, or a calculation like (1 + 2)/4.";
+ return "Use an exact fraction or a decimal rounded to "+places+" "+(places===1?"place.":"places.");
+}
+function numericAnswerFeedback(q){return "Check the format and arithmetic. "+numericAnswerFormat(q)}
 
 function responseIssue(q,a) {
  if(q.type==="order")return Array.isArray(a)&&a.length===q.options.length ? "" : "incomplete";
@@ -208,7 +212,7 @@ function mountAssessment(target,c,mode,u,l) {
   let fields='';
   if(q.type==="numeric"||q.type==="short"){
    const responseId="response-"+key.replaceAll(".","-");
-   fields='<label for="'+responseId+'" class="micro">Your answer</label><input id="'+responseId+'" aria-describedby="'+responseId+'-format" class="answer-input text-answer" type="text" autocomplete="off" '+(locked?'disabled':'')+' value="'+esc(value||"")+'"><span id="'+responseId+'-format" class="micro">'+(q.type==="numeric"?numericAnswerFormat:'Enter a word or short expression.')+'</span>';
+   fields='<label for="'+responseId+'" class="micro">Your answer</label><input id="'+responseId+'" aria-describedby="'+responseId+'-format" class="answer-input text-answer" type="text" autocomplete="off" '+(locked?'disabled':'')+' value="'+esc(value||"")+'"><span id="'+responseId+'-format" class="micro">'+(q.type==="numeric"?esc(numericAnswerFormat(q)):'Enter a word or short expression.')+'</span>';
   }else if(q.type==="order"){
    const seq=Array.isArray(value)?value:[];
    fields='<p class="micro">Choose the steps in order. Undo removes the most recent step.</p><ol class="ordered-seq">'+seq.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><div class="order-bank">'+opts.map((s,j)=>'<button type="button" class="order-tile" data-order="'+j+'" '+(locked||seq.includes(s)?'disabled':'')+'>'+esc(s)+'</button>').join("")+'</div><div><button type="button" class="small-button undo-order" '+(locked||!seq.length?'disabled':'')+'>Undo last step</button></div>';
@@ -241,7 +245,7 @@ function mountAssessment(target,c,mode,u,l) {
    if(practice&&!locked){
     const issue=responseIssue(q,a.answers[i]);
     if(issue){
-     note(issue==="invalid"?numericAnswerFeedback:"Complete your answer before checking it.");
+     note(issue==="invalid"?numericAnswerFeedback(q):"Complete your answer before checking it.");
      if(issue==="invalid")focus(".text-answer");
      return;
     }
@@ -250,8 +254,9 @@ function mountAssessment(target,c,mode,u,l) {
    if(i<count-1){move(i+1);return}
    const missing=a.ids.findIndex((id,n)=>practice?!a.checked[n]:!hasAnswer(choicesById.get(id),a.answers[n]));
    if(missing>=0){
-    const issue=responseIssue(choicesById.get(a.ids[missing]),a.answers[missing]);
-    move(missing,issue==="invalid"?numericAnswerFeedback:"Answer this question before submitting.");
+    const missingQuestion=choicesById.get(a.ids[missing]);
+    const issue=responseIssue(missingQuestion,a.answers[missing]);
+    move(missing,issue==="invalid"?numericAnswerFeedback(missingQuestion):"Answer this question before submitting.");
     return;
    }
    finish();

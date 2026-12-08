@@ -7545,6 +7545,7 @@ window.axisCourses.precalculus = {
             "prompt": "For an acute angle u, take sin u = 9/15 and cos u = 12/15. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 3.4285714286,
             "tolerance": 0.000014583333333211806,
+            "decimalPlaces": 4,
             "answerDisplay": "24/7 (about 3.4286)",
             "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
             "steps": [
@@ -7592,6 +7593,7 @@ window.axisCourses.precalculus = {
             "prompt": "For an acute angle u, take sin u = 15/25 and cos u = 20/25. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 3.4285714286,
             "tolerance": 0.000014583333333211806,
+            "decimalPlaces": 4,
             "answerDisplay": "24/7 (about 3.4286)",
             "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
             "steps": [
@@ -7996,6 +7998,7 @@ window.axisCourses.precalculus = {
             "prompt": "For an acute angle u, take sin u = 21/35 and cos u = 28/35. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 3.4285714286,
             "tolerance": 0.000014583333333211806,
+            "decimalPlaces": 4,
             "answerDisplay": "24/7 (about 3.4286)",
             "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
             "steps": [
@@ -8043,6 +8046,7 @@ window.axisCourses.precalculus = {
             "prompt": "For an acute angle u, take sin u = 27/45 and cos u = 36/45. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 3.4285714286,
             "tolerance": 0.000014583333333211806,
+            "decimalPlaces": 4,
             "answerDisplay": "24/7 (about 3.4286)",
             "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
             "steps": [
@@ -18520,6 +18524,7 @@ window.axisCourses.precalculus = {
         "prompt": "For an acute angle u, take sin u = 12/20 and cos u = 16/20. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
         "answer": 3.4285714286,
         "tolerance": 0.000014583333333211806,
+        "decimalPlaces": 4,
         "answerDisplay": "24/7 (about 3.4286)",
         "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
         "steps": [
@@ -18567,6 +18572,7 @@ window.axisCourses.precalculus = {
         "prompt": "For an acute angle u, take sin u = 18/30 and cos u = 24/30. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
         "answer": 3.4285714286,
         "tolerance": 0.000014583333333211806,
+        "decimalPlaces": 4,
         "answerDisplay": "24/7 (about 3.4286)",
         "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
         "steps": [
