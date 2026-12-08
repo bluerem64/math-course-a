@@ -18,7 +18,13 @@ function numeric(value) {
  if (answer.length > 128) return NaN;
  const source = answer.replace(/^(?:[a-z]\s*=|\$)\s*/i, "")
   .replace(/[−–]/g, "-").replace(/[⁄∕÷]/g, "/").replace(/[×·]/g, "*");
- const tokenPattern = /\s*(?:(?<mixedWhole>\d+)\s+(?<numerator>\d+)\s*\/\s*(?<denominator>\d+)|(?<vulgarWhole>\d+\s*)?(?<vulgar>[¼½¾⅐-⅞])|(?<decimal>(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)|(?<operator>[()+*/^-]))/iy;
+ const groupedInteger = String.raw`\d{1,3}(?:,\d{3})+`;
+ const whole = String.raw`(?:${groupedInteger}|\d+)`;
+ const tokenPattern = new RegExp(
+  String.raw`\s*(?:(?<mixedWhole>${whole})\s+(?<numerator>\d+)\s*/\s*(?<denominator>\d+)`
+  + String.raw`|(?:(?<vulgarWhole>${whole})\s*)?(?<vulgar>[¼½¾⅐-⅞])`
+  + String.raw`|(?<decimal>(?:${groupedInteger}(?:\.\d+)?|\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)`
+  + String.raw`|(?<operator>[()+*/^-]))`, "iy");
  const tokens = [];
  while (tokenPattern.lastIndex < source.length) {
   const match = tokenPattern.exec(source);
@@ -30,9 +36,9 @@ function numeric(value) {
   }
   let number;
   if (mixedWhole !== undefined) {
-   number = Number(mixedWhole) + Number(numerator) / Number(denominator);
+   number = Number(mixedWhole.replaceAll(",", "")) + Number(numerator) / Number(denominator);
   } else if (vulgar) {
-   number = Number(vulgarWhole ?? 0) + vulgarFractions[vulgar];
+   number = Number(vulgarWhole?.replaceAll(",", "") ?? 0) + vulgarFractions[vulgar];
   } else {
    number = Number(decimal.replaceAll(",", ""));
   }
