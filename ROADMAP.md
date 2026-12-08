@@ -21,3 +21,4 @@
 
 - The GitHub Pages homepage uses the Axis Academy design and curriculum, with Mathwise as the sole video source. The existing Mathwise study routes are available through `mathwise.html`.
 - The Academy lesson player loads Mathwise videos on demand. Closing a video removes the player and returns keyboard focus to Play video. The direct YouTube link remains available.
+- Removed the Academy’s standalone website export and public download links.

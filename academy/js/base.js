@@ -1,7 +1,6 @@
 "use strict";
 const COURSES = window.axisCourses;
 const ASSETS = JSON.parse(document.getElementById("asset-data").textContent);
-const OFFLINE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
 const SUPPORT_EMAIL = "monkey52650@gmail.com";
 const SUPPORT_LINK = "mailto:" + SUPPORT_EMAIL + "?subject=Math%20Course%20Support";
 const STORE = "axis.academy.study.v1";
@@ -20,7 +19,7 @@ const icons = {
  lock:'<rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
  pencil:'<path d="m3 17 1 4 4-1L20 8l-5-5zM13 5l5 5"/>',award:'<circle cx="12" cy="8.5" r="5.5"/><path d="m8.5 13-2 8 5.5-3 5.5 3-2-8"/>',
  file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h7M8 17h5"/>',badge:'<path d="m12 2 8 4v6c0 5-5 9-8 10-3-1-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/>',
- search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/>',
  print:'<path d="M7 8V3h10v5M7 16H3v-7h18v7h-4"/><path d="M7 14h10v7H7zM17 11h1"/>',
  mail:'<rect x="2.5" y="5" width="19" height="14" rx="2.3"/><path d="m3 7 9 6 9-6"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-3 6-6 3 3-6z"/>',
  calc:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8 10h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/>',
@@ -77,7 +76,7 @@ function crumbs(items){return '<nav class="breadcrumbs" aria-label="Breadcrumb">
 function header(page,c){
  const active=courseList.filter(x=>state.enrolled[x.id]);const percent=c?progress(c):(active.length?Math.round(active.reduce((s,x)=>s+progress(x),0)/active.length):0);
  const current=(test,cls)=>'class="navitem '+cls+(test?' active':'')+'"'+(test?' aria-current="page"':'');
- document.getElementById("topbar").innerHTML='<div class="bar wrap">'+brand()+'<nav class="navlinks" aria-label="Main"><a '+current(page==="home","home-nav")+' href="#home">Home</a><div class="dropdown"><button id="course-menu-button" class="navitem '+(["home","labs","progress","support","download"].includes(page)?"":"active")+'" aria-expanded="false" aria-controls="course-menu">Courses '+ico("down")+'</button><div id="course-menu" class="dropmenu" hidden><a href="#catalog">'+ico("grid")+'Course catalog</a><hr>'+courseList.map(x=>'<a href="#'+(state.enrolled[x.id]?'course/':'preview/')+x.id+'">'+ico("book")+esc(x.title)+'</a>').join("")+'<hr><a href="#labs">'+ico("graph")+'Math labs</a></div></div><a '+current(page==="labs","lab-nav")+' href="#labs">Math labs</a></nav><div class="navright"><a href="#progress" title="My progress" aria-label="My progress, '+percent+' percent"><i class="mini-progress" style="--pct:'+percent+'%"></i><span class="progress-label">My progress</span><span>'+percent+'%</span></a><i class="nav-divider"></i><a href="#support" class="navsupport" aria-label="Support">'+ico("headset")+'<span>Support</span></a></div></div>';
+ document.getElementById("topbar").innerHTML='<div class="bar wrap">'+brand()+'<nav class="navlinks" aria-label="Main"><a '+current(page==="home","home-nav")+' href="#home">Home</a><div class="dropdown"><button id="course-menu-button" class="navitem '+(["home","labs","progress","support"].includes(page)?"":"active")+'" aria-expanded="false" aria-controls="course-menu">Courses '+ico("down")+'</button><div id="course-menu" class="dropmenu" hidden><a href="#catalog">'+ico("grid")+'Course catalog</a><hr>'+courseList.map(x=>'<a href="#'+(state.enrolled[x.id]?'course/':'preview/')+x.id+'">'+ico("book")+esc(x.title)+'</a>').join("")+'<hr><a href="#labs">'+ico("graph")+'Math labs</a></div></div><a '+current(page==="labs","lab-nav")+' href="#labs">Math labs</a></nav><div class="navright"><a href="#progress" title="My progress" aria-label="My progress, '+percent+' percent"><i class="mini-progress" style="--pct:'+percent+'%"></i><span class="progress-label">My progress</span><span>'+percent+'%</span></a><i class="nav-divider"></i><a href="#support" class="navsupport" aria-label="Support">'+ico("headset")+'<span>Support</span></a></div></div>';
  const mb=document.getElementById("course-menu-button"),menu=document.getElementById("course-menu");
  mb.onclick=()=>{menu.hidden=!menu.hidden;mb.setAttribute("aria-expanded",String(!menu.hidden))};
  mb.onkeydown=e=>{if(e.key==="ArrowDown"){e.preventDefault();menu.hidden=false;mb.setAttribute("aria-expanded","true");menu.querySelector("a").focus()}};
@@ -86,7 +85,7 @@ function closeMenu(restore=false){const m=document.getElementById("course-menu")
 document.addEventListener("click",e=>{if(!e.target.closest(".dropdown"))closeMenu()});
 document.addEventListener("focusin",e=>{if(!e.target.closest(".dropdown"))closeMenu()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu(true)});
-function footer(){document.getElementById("site-footer").innerHTML='<div class="wrap footerinner">'+brand()+'<p class="footertext">Need technical support or have questions about a course? Email <a href="'+SUPPORT_LINK+'">'+SUPPORT_EMAIL+'</a>.</p><div class="footlinks"><a href="#support">Support</a><a href="#download">'+ico("download")+'Download HTML</a></div></div>'}
+function footer(){document.getElementById("site-footer").innerHTML='<div class="wrap footerinner">'+brand()+'<p class="footertext">Need technical support or have questions about a course? Email <a href="'+SUPPORT_LINK+'">'+SUPPORT_EMAIL+'</a>.</p><div class="footlinks"><a href="#support">Support</a></div></div>'}
 function courseMeta(c){return '<div class="course-meta"><span>'+ico("layers")+c.units.length+' units</span><span>'+ico("clock")+c.hours+' hours</span></div>'}
 function card(c){return '<article class="course-card" style="'+colorStyle(c)+'"><a href="#preview/'+c.id+'" aria-label="Preview '+c.title+'"><img class="course-graphic" src="'+ASSETS[c.id]+'" alt="'+c.artAlt+'"></a><div class="card-content"><span class="course-tag">'+esc(c.level)+'</span><h3><a href="#preview/'+c.id+'">'+esc(c.title)+'</a></h3><p class="desc">'+esc(c.intro)+'</p>'+courseMeta(c)+'<p class="prereq">Prerequisite · '+esc(c.prereq)+'</p>'+button("Preview course","#preview/"+c.id,"eye")+'</div></article>'}
 const steps=[["book","Learn","Study units in any order."],["pencil","Practice","Try it on your own."],["file","Unit exam","Pass with at least 80%."],["flag","Final exam","Pass every unit exam to open it."],["award","Certificate","Celebrate your progress."]];

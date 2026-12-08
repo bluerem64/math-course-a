@@ -49,27 +49,7 @@ function progressPage(){
  const started=courseList.filter(c=>state.enrolled[c.id]);
  return '<div class="wrap">'+crumbs([["My progress"]])+'<div class="pagehd"><div class="eyebrow">'+ico("graph")+'Learning record</div><h1>My progress</h1><p>'+esc(state.name?state.name+", your ":"Your ")+'lesson completions, exam results, and certificates are saved in this browser.</p></div>'+(!canSave?'<p class="feedback warn">Browser storage is unavailable. Progress will last for this session.</p>':'')+(started.length?'<div class="prog-grid">'+started.map(c=>'<article class="panel" style="'+colorStyle(c)+'"><span class="course-tag">'+esc(c.level)+'</span><h2 style="margin-top:10px">'+esc(c.title)+'</h2><div class="track"><i style="width:'+progress(c)+'%"></i></div><p class="micro">'+progress(c)+'% complete · '+c.units.filter((_,i)=>passed(examKey(c,i))).length+' of '+c.units.length+' units passed</p>'+button("Open course",courseUrl(c),"book",true)+(state.certs[c.id]?' '+button("Certificate","#certificate/"+c.id,"award"):'')+'</article>').join("")+'</div>':'<section class="panel"><h2>Start a course to track your progress</h2><p>Your first course will appear here after you start it.</p><div class="button-row">'+button("Choose a course","#catalog","grid",true)+'</div></section>')+'<section class="panel sectiongap"><h2>Learning profile</h2><form id="profile-form"><label for="profile-name">Display name</label><div class="button-row" style="margin-top:6px"><input id="profile-name" class="answer-input" type="text" maxlength="80" value="'+esc(state.name)+'" placeholder="Your name"><button class="button">Save name</button></div></form><div class="button-row"><button class="textlink" id="reset-progress">'+ico("reset")+'Reset progress</button></div></section></div>';
 }
-function support(){return '<div class="wrap">'+crumbs([["Support"]])+'<div class="pagehd"><div class="eyebrow">'+ico("headset")+'Help center</div><h1>Course support</h1></div><section class="panel supportbox"><div class="big-icon">'+ico("mail")+'</div><div><h2>Contact Axis Academy</h2><p>Need technical support or have questions about a course? Email <a class="link" href="'+SUPPORT_LINK+'">'+SUPPORT_EMAIL+'</a>.</p><div class="button-row">'+button("Email support",SUPPORT_LINK,"mail",true)+'</div></div></section><section class="panel supportbox"><div class="big-icon">'+ico("book")+'</div><div><h2>Studying on this device</h2><p>Use My progress to resume a course. Study lessons and take practice tests and unit exams in any order. Score at least 80% on every unit exam to open the course final.</p><p>The HTML file includes the course notes and activities for offline study. Mathwise videos need an internet connection. Progress is stored separately in each browser and device.</p><div class="button-row">'+button("My progress","#progress","graph")+button("Download HTML","#download","download")+'</div></div></section></div>'}
-async function downloadFile() {
- const control = document.getElementById("download-html");
- if (control) control.disabled = true;
- try {
-  const html = typeof makeOfflineFile === "function" ? await makeOfflineFile() : OFFLINE_HTML;
-  const url = URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "Axis-Academy.html";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
- } catch {
-  toast("The download could not be prepared. Check your connection and try again.");
- } finally {
-  if (control) control.disabled = false;
- }
-}
-function downloadPage(){return '<div class="wrap">'+crumbs([["Offline website"]])+'<div class="pagehd"><div class="eyebrow">'+ico("download")+'Offline access</div><h1>Download the academy</h1><p>Keep the notes, labs, and tests for all four courses in one HTML file. Mathwise video links open on YouTube and need an internet connection.</p></div><section class="panel"><h2>Axis-Academy.html</h2><p>Progress and certificates are saved in the browser where you study.</p><div class="button-row"><button class="button primary" id="download-html">'+ico("download")+'Download HTML file</button>'+button("Return home","#home","grid")+'</div></section></div>'}
+function support(){return '<div class="wrap">'+crumbs([["Support"]])+'<div class="pagehd"><div class="eyebrow">'+ico("headset")+'Help center</div><h1>Course support</h1></div><section class="panel supportbox"><div class="big-icon">'+ico("mail")+'</div><div><h2>Contact Axis Academy</h2><p>Need technical support or have questions about a course? Email <a class="link" href="'+SUPPORT_LINK+'">'+SUPPORT_EMAIL+'</a>.</p><div class="button-row">'+button("Email support",SUPPORT_LINK,"mail",true)+'</div></div></section><section class="panel supportbox"><div class="big-icon">'+ico("book")+'</div><div><h2>Studying on this device</h2><p>Use My progress to resume a course. Study lessons and take practice tests and unit exams in any order. Score at least 80% on every unit exam to open the course final.</p><p>Progress is stored separately in each browser and device.</p><div class="button-row">'+button("My progress","#progress","graph")+'</div></div></section></div>'}
 function labs(c){return '<div class="wrap">'+crumbs([["Math labs"]])+'<div class="pagehd"><div class="eyebrow">'+ico("graph")+'Interactive activities</div><h1>Math labs</h1><p>Change a value, watch the diagram, and test your prediction.</p></div><nav class="lab-tabs" aria-label="Choose an explorer">'+courseList.map(x=>'<a href="#labs/'+x.id+'" '+(x.id===c.id?'aria-current="page"':'')+'>'+esc(x.lab)+'</a>').join("")+'</nav><div id="math-lab"></div></div>'}
 function notFound(){return '<div class="wrap"><div class="pagehd"><h1>Page unavailable</h1><p>Return to the course library to choose a lesson.</p></div>'+button("Course library","#catalog","book",true)+'</div>'}
 function enroll(c){state.enrolled[c.id]=true;save()}
@@ -79,7 +59,6 @@ function render(){
  const parts=location.hash.replace(/^#\/?/,"").split("/"),requested=parts[0]||"home";
  if(requested==="main"){history.replaceState(null,"","#home")}
  let page=requested==="how-it-works"||requested==="main"?"home":requested;let c=ce(parts[1]);
- if(!location.hash&&new URLSearchParams(location.search).has("download"))page="download";
  document.body.classList.remove("print-cert");let mount=()=>{},html="",title="";
  if(page==="home"){html=home();title="Your math learning hub"}
  else if(page==="catalog"){html=catalog();title="Course catalog";mount=()=>{filterCatalog();document.getElementById("course-search").oninput=filterCatalog;document.getElementById("level-filter").onchange=filterCatalog}}
@@ -101,7 +80,6 @@ function render(){
  else if(page==="labs"){c=c||courseList[0];html=labs(c);title="Math labs";mount=()=>{clearLab=window.mountMathLab(document.getElementById("math-lab"),c.id,e=>{state.activities["lab."+c.id+"."+e.challengeIndex]=true;save()})}}
  else if(page==="progress"){html=progressPage();title="My progress";mount=()=>{document.getElementById("profile-form").onsubmit=e=>{e.preventDefault();state.name=document.getElementById("profile-name").value.trim();save();render();toast("Name saved.")};document.getElementById("reset-progress").onclick=()=>document.getElementById("confirm-dialog").showModal()}}
  else if(page==="support"){html=support();title="Support"}
- else if(page==="download"){html=downloadPage();title="Download HTML";mount=()=>{document.getElementById("download-html").onclick=downloadFile}}
  else{html=notFound();title="Page unavailable"}
  header(page,c);main.innerHTML=html;document.title=title+" · Axis Academy";window.scrollTo(0,0);mount();
  if(requested==="how-it-works")requestAnimationFrame(()=>{const target=document.getElementById("how-it-works");target?.scrollIntoView();target?.focus({preventScroll:true})});
@@ -119,4 +97,3 @@ if (location.hash.startsWith("#/") && location.hash.length > 2) {
  footer();
  render();
 }
-if(new URLSearchParams(location.search).get("download")==="1"&&!location.hash)setTimeout(downloadFile,300);
