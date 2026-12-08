@@ -8949,12 +8949,14 @@ window.axisCourses.geometry = {
               {
                 "type": "numeric",
                 "label": "What is AB/AC as a fraction or decimal?",
-                "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 16, AC = 24, and BD = 14. What is AB/AC as a fraction or decimal?",
+                "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 16, AC = 24, and BD = 14. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
                 "answer": 0.6666666667,
+                "tolerance": 0.00005,
+                "answerDisplay": "2/3 (about 0.6667)",
                 "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
                 "steps": [
                   "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
-                  "Cancel the shared factor 8 from 16/24."
+                  "Cancel the shared factor 8 from 16/24. The ratio is 2/3, which is about 0.6667."
                 ]
               },
               {
@@ -9005,12 +9007,14 @@ window.axisCourses.geometry = {
             },
             {
               "type": "numeric",
-              "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 10, AC = 15, and BD = 8. What is AB/AC as a fraction or decimal?",
+              "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 10, AC = 15, and BD = 8. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
               "answer": 0.6666666667,
+              "tolerance": 0.00005,
+              "answerDisplay": "2/3 (about 0.6667)",
               "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
               "steps": [
                 "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
-                "Cancel the shared factor 5 from 10/15."
+                "Cancel the shared factor 5 from 10/15. The ratio is 2/3, which is about 0.6667."
               ],
               "id": "geometry.6.3q1",
               "topic": [
@@ -9501,12 +9505,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 14, AC = 21, and BD = 12. What is AB/AC as a fraction or decimal?",
+            "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 14, AC = 21, and BD = 12. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
             "answer": 0.6666666667,
+            "tolerance": 0.00005,
+            "answerDisplay": "2/3 (about 0.6667)",
             "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
             "steps": [
               "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
-              "Cancel the shared factor 7 from 14/21."
+              "Cancel the shared factor 7 from 14/21. The ratio is 2/3, which is about 0.6667."
             ],
             "id": "geometry.6.3p00",
             "topic": [
@@ -9546,12 +9552,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 18, AC = 27, and BD = 16. What is AB/AC as a fraction or decimal?",
+            "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 18, AC = 27, and BD = 16. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
             "answer": 0.6666666667,
+            "tolerance": 0.00005,
+            "answerDisplay": "2/3 (about 0.6667)",
             "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
             "steps": [
               "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
-              "Cancel the shared factor 9 from 18/27."
+              "Cancel the shared factor 9 from 18/27. The ratio is 2/3, which is about 0.6667."
             ],
             "id": "geometry.6.3p10",
             "topic": [
@@ -10155,12 +10163,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 18, AC = 27, and BD = 16. What is AB/AC as a fraction or decimal?",
+            "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 18, AC = 27, and BD = 16. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
             "answer": 0.6666666667,
+            "tolerance": 0.00005,
+            "answerDisplay": "2/3 (about 0.6667)",
             "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
             "steps": [
               "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
-              "Cancel the shared factor 9 from 18/27."
+              "Cancel the shared factor 9 from 18/27. The ratio is 2/3, which is about 0.6667."
             ],
             "id": "geometry.6.3e00",
             "topic": [
@@ -10200,12 +10210,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 22, AC = 33, and BD = 20. What is AB/AC as a fraction or decimal?",
+            "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 22, AC = 33, and BD = 20. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
             "answer": 0.6666666667,
+            "tolerance": 0.00005,
+            "answerDisplay": "2/3 (about 0.6667)",
             "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
             "steps": [
               "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
-              "Cancel the shared factor 11 from 22/33."
+              "Cancel the shared factor 11 from 22/33. The ratio is 2/3, which is about 0.6667."
             ],
             "id": "geometry.6.3e10",
             "topic": [
@@ -14998,12 +15010,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "Line AB passes through (0, 7) and (2, 19). Find the slope of a line perpendicular to AB.",
+            "prompt": "Line AB passes through (0, 7) and (2, 19). Find the slope of a line perpendicular to AB. Give an exact fraction or a decimal rounded to 4 places.",
             "answer": -0.1666666667,
+            "tolerance": 0.00005,
+            "answerDisplay": "-1/6 (about -0.1667)",
             "hint": "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
             "steps": [
               "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
-              "Take the reciprocal of 6 and change its sign."
+              "The slope of AB is 6, so take the reciprocal of 6 and change its sign: -1/6, which is about -0.1667."
             ],
             "id": "geometry.9.2p12",
             "topic": [
@@ -15471,12 +15485,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "Line AB passes through (0, 7) and (2, 19). Find the slope of a line perpendicular to AB.",
+            "prompt": "Line AB passes through (0, 7) and (2, 19). Find the slope of a line perpendicular to AB. Give an exact fraction or a decimal rounded to 4 places.",
             "answer": -0.1666666667,
+            "tolerance": 0.00005,
+            "answerDisplay": "-1/6 (about -0.1667)",
             "hint": "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
             "steps": [
               "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
-              "Take the reciprocal of 6 and change its sign."
+              "The slope of AB is 6, so take the reciprocal of 6 and change its sign: -1/6, which is about -0.1667."
             ],
             "id": "geometry.9.2e02",
             "topic": [
@@ -16364,12 +16380,14 @@ window.axisCourses.geometry = {
             },
             {
               "type": "numeric",
-              "prompt": "A solid sphere has radius 2 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give a fraction if needed.",
+              "prompt": "A solid sphere has radius 2 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
               "answer": 10.6666666667,
+              "tolerance": 0.000004687499999985352,
+              "answerDisplay": "32/3 (about 10.6667)",
               "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
               "steps": [
                 "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
-                "Compute four thirds times 2 cubed."
+                "Compute four thirds times 2 cubed. K = 4·2³/3 = 32/3, which is about 10.6667."
               ],
               "id": "geometry.10.4q2",
               "topic": [
@@ -16909,12 +16927,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "A solid sphere has radius 5 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give a fraction if needed.",
+            "prompt": "A solid sphere has radius 5 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 166.6666666667,
+            "tolerance": 2.9999999999994e-7,
+            "answerDisplay": "500/3 (about 166.6667)",
             "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
             "steps": [
               "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
-              "Compute four thirds times 5 cubed."
+              "Compute four thirds times 5 cubed. K = 4·5³/3 = 500/3, which is about 166.6667."
             ],
             "id": "geometry.10.4p11",
             "topic": [
@@ -17530,12 +17550,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "A solid sphere has radius 5 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give a fraction if needed.",
+            "prompt": "A solid sphere has radius 5 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 166.6666666667,
+            "tolerance": 2.9999999999994e-7,
+            "answerDisplay": "500/3 (about 166.6667)",
             "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
             "steps": [
               "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
-              "Compute four thirds times 5 cubed."
+              "Compute four thirds times 5 cubed. K = 4·5³/3 = 500/3, which is about 166.6667."
             ],
             "id": "geometry.10.4e01",
             "topic": [
@@ -17575,12 +17597,14 @@ window.axisCourses.geometry = {
           },
           {
             "type": "numeric",
-            "prompt": "A solid sphere has radius 7 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give a fraction if needed.",
+            "prompt": "A solid sphere has radius 7 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 457.3333333333,
+            "tolerance": 1.0932944606414791e-7,
+            "answerDisplay": "1372/3 (about 457.3333)",
             "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
             "steps": [
               "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
-              "Compute four thirds times 7 cubed."
+              "Compute four thirds times 7 cubed. K = 4·7³/3 = 1372/3, which is about 457.3333."
             ],
             "id": "geometry.10.4e11",
             "topic": [
@@ -22466,12 +22490,14 @@ window.axisCourses.geometry = {
       },
       {
         "type": "numeric",
-        "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 20, AC = 30, and BD = 18. What is AB/AC as a fraction or decimal?",
+        "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 20, AC = 30, and BD = 18. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
         "answer": 0.6666666667,
+        "tolerance": 0.00005,
+        "answerDisplay": "2/3 (about 0.6667)",
         "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
         "steps": [
           "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
-          "Cancel the shared factor 10 from 20/30."
+          "Cancel the shared factor 10 from 20/30. The ratio is 2/3, which is about 0.6667."
         ],
         "id": "geometry.6.3f00",
         "topic": [
@@ -22511,12 +22537,14 @@ window.axisCourses.geometry = {
       },
       {
         "type": "numeric",
-        "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 24, AC = 36, and BD = 22. What is AB/AC as a fraction or decimal?",
+        "prompt": "In △ABC, AD bisects angle A and D is on BC. AB = 24, AC = 36, and BD = 22. What is AB/AC as an exact fraction or a decimal rounded to 4 places?",
         "answer": 0.6666666667,
+        "tolerance": 0.00005,
+        "answerDisplay": "2/3 (about 0.6667)",
         "hint": "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
         "steps": [
           "The angle-bisector theorem pairs BD with AB and DC with AC. Keep those pairs in the same order.",
-          "Cancel the shared factor 12 from 24/36."
+          "Cancel the shared factor 12 from 24/36. The ratio is 2/3, which is about 0.6667."
         ],
         "id": "geometry.6.3f10",
         "topic": [
@@ -24319,12 +24347,14 @@ window.axisCourses.geometry = {
       },
       {
         "type": "numeric",
-        "prompt": "Line AB passes through (0, 8) and (2, 22). Find the slope of a line perpendicular to AB.",
+        "prompt": "Line AB passes through (0, 8) and (2, 22). Find the slope of a line perpendicular to AB. Give an exact fraction or a decimal rounded to 4 places.",
         "answer": -0.1428571429,
+        "tolerance": 0.00005,
+        "answerDisplay": "-1/7 (about -0.1429)",
         "hint": "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
         "steps": [
           "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
-          "Take the reciprocal of 7 and change its sign."
+          "The slope of AB is 7, so take the reciprocal of 7 and change its sign: -1/7, which is about -0.1429."
         ],
         "id": "geometry.9.2f02",
         "topic": [
@@ -24364,12 +24394,14 @@ window.axisCourses.geometry = {
       },
       {
         "type": "numeric",
-        "prompt": "Line AB passes through (0, 10) and (2, 28). Find the slope of a line perpendicular to AB.",
+        "prompt": "Line AB passes through (0, 10) and (2, 28). Find the slope of a line perpendicular to AB. Give an exact fraction or a decimal rounded to 4 places.",
         "answer": -0.1111111111,
+        "tolerance": 0.00005,
+        "answerDisplay": "-1/9 (about -0.1111)",
         "hint": "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
         "steps": [
           "Compute slope using rise over run. Parallel lines have equal slopes and perpendicular nonvertical lines have negative reciprocal slopes.",
-          "Take the reciprocal of 9 and change its sign."
+          "The slope of AB is 9, so take the reciprocal of 9 and change its sign: -1/9, which is about -0.1111."
         ],
         "id": "geometry.9.2f12",
         "topic": [
@@ -25146,12 +25178,14 @@ window.axisCourses.geometry = {
       },
       {
         "type": "numeric",
-        "prompt": "A solid sphere has radius 8 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give a fraction if needed.",
+        "prompt": "A solid sphere has radius 8 cm and uniform density 3 g/cm³. The volume is Kπ cm³. What is K? Give an exact fraction or a decimal rounded to 4 places.",
         "answer": 682.6666666667,
+        "tolerance": 7.324218749999642e-8,
+        "answerDisplay": "2048/3 (about 682.6667)",
         "hint": "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
         "steps": [
           "Use V = 4πr³/3, then multiply by density for mass. Surface area is 4πr².",
-          "Compute four thirds times 8 cubed."
+          "Compute four thirds times 8 cubed. K = 4·8³/3 = 2048/3, which is about 682.6667."
         ],
         "id": "geometry.10.4f11",
         "topic": [

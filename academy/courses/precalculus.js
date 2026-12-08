@@ -7542,12 +7542,14 @@ window.axisCourses.precalculus = {
           },
           {
             "type": "numeric",
-            "prompt": "For an acute angle u, take sin u = 9/15 and cos u = 12/15. Find tan(2u).",
+            "prompt": "For an acute angle u, take sin u = 9/15 and cos u = 12/15. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 3.4285714286,
+            "tolerance": 0.000014583333333211806,
+            "answerDisplay": "24/7 (about 3.4286)",
             "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
             "steps": [
               "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
-              "Divide sin(2u) by cos(2u), which gives 24/7."
+              "Divide sin(2u) by cos(2u), which gives 24/7. As a decimal, 24/7 is about 3.4286."
             ],
             "id": "precalculus.5.pextra0.0.2",
             "topic": [
@@ -7587,12 +7589,14 @@ window.axisCourses.precalculus = {
           },
           {
             "type": "numeric",
-            "prompt": "For an acute angle u, take sin u = 15/25 and cos u = 20/25. Find tan(2u).",
+            "prompt": "For an acute angle u, take sin u = 15/25 and cos u = 20/25. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 3.4285714286,
+            "tolerance": 0.000014583333333211806,
+            "answerDisplay": "24/7 (about 3.4286)",
             "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
             "steps": [
               "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
-              "Divide sin(2u) by cos(2u), which gives 24/7."
+              "Divide sin(2u) by cos(2u), which gives 24/7. As a decimal, 24/7 is about 3.4286."
             ],
             "id": "precalculus.5.pextra0.1.2",
             "topic": [
@@ -7989,12 +7993,14 @@ window.axisCourses.precalculus = {
           },
           {
             "type": "numeric",
-            "prompt": "For an acute angle u, take sin u = 21/35 and cos u = 28/35. Find tan(2u).",
+            "prompt": "For an acute angle u, take sin u = 21/35 and cos u = 28/35. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 3.4285714286,
+            "tolerance": 0.000014583333333211806,
+            "answerDisplay": "24/7 (about 3.4286)",
             "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
             "steps": [
               "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
-              "Divide sin(2u) by cos(2u), which gives 24/7."
+              "Divide sin(2u) by cos(2u), which gives 24/7. As a decimal, 24/7 is about 3.4286."
             ],
             "id": "precalculus.5.eextra0.0.2",
             "topic": [
@@ -8034,12 +8040,14 @@ window.axisCourses.precalculus = {
           },
           {
             "type": "numeric",
-            "prompt": "For an acute angle u, take sin u = 27/45 and cos u = 36/45. Find tan(2u).",
+            "prompt": "For an acute angle u, take sin u = 27/45 and cos u = 36/45. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
             "answer": 3.4285714286,
+            "tolerance": 0.000014583333333211806,
+            "answerDisplay": "24/7 (about 3.4286)",
             "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
             "steps": [
               "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
-              "Divide sin(2u) by cos(2u), which gives 24/7."
+              "Divide sin(2u) by cos(2u), which gives 24/7. As a decimal, 24/7 is about 3.4286."
             ],
             "id": "precalculus.5.eextra0.1.2",
             "topic": [
@@ -18509,12 +18517,14 @@ window.axisCourses.precalculus = {
       },
       {
         "type": "numeric",
-        "prompt": "For an acute angle u, take sin u = 12/20 and cos u = 16/20. Find tan(2u).",
+        "prompt": "For an acute angle u, take sin u = 12/20 and cos u = 16/20. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
         "answer": 3.4285714286,
+        "tolerance": 0.000014583333333211806,
+        "answerDisplay": "24/7 (about 3.4286)",
         "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
         "steps": [
           "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
-          "Divide sin(2u) by cos(2u), which gives 24/7."
+          "Divide sin(2u) by cos(2u), which gives 24/7. As a decimal, 24/7 is about 3.4286."
         ],
         "id": "precalculus.5.fextra0.0.2",
         "topic": [
@@ -18554,12 +18564,14 @@ window.axisCourses.precalculus = {
       },
       {
         "type": "numeric",
-        "prompt": "For an acute angle u, take sin u = 18/30 and cos u = 24/30. Find tan(2u).",
+        "prompt": "For an acute angle u, take sin u = 18/30 and cos u = 24/30. Find tan(2u). Give an exact fraction or a decimal rounded to 4 places.",
         "answer": 3.4285714286,
+        "tolerance": 0.000014583333333211806,
+        "answerDisplay": "24/7 (about 3.4286)",
         "hint": "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
         "steps": [
           "Apply the double-angle formulas after reducing the two ratios to 3/5 and 4/5.",
-          "Divide sin(2u) by cos(2u), which gives 24/7."
+          "Divide sin(2u) by cos(2u), which gives 24/7. As a decimal, 24/7 is about 3.4286."
         ],
         "id": "precalculus.5.fextra0.1.2",
         "topic": [

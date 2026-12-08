@@ -6,11 +6,12 @@
 - All Academy units, lessons, practice tests, and unit exams are open in any order. Passing every unit exam still unlocks the final.
 - Practice and exam attempts avoid repeated question prompts. Finals draw a balanced share of questions from every unit.
 - The Precalculus trigonometric identities unit has question variants for quadrant signs, double angles, and solutions on an interval.
+- Academy numeric questions with non-terminating answers (23 in Geometry units 6, 9, and 10 and Precalculus unit 5) now state "exact fraction or a decimal rounded to 4 places", accept both forms, and show the exact value in the answer and worked steps. Run `node --test tests/*.test.cjs` (the bare `tests/` directory form fails on Node 22).
 - Automated assessment tests cover every unit and final, bounded sampling for fixed generators, and the new trigonometry answers. Run them locally with `node --test tests/assessment-questions.test.cjs`.
 
 ## Upcoming
 
-1. Audit the remaining question generators for invalid values and distractors. Consider question-specific grading for units and algebraic expressions with variables.
+1. Audit the remaining question generators for invalid values and distractors. Consider question-specific grading for units and algebraic expressions with variables. The input hint in `assess.js` is still generic ("Use a number, a fraction like 3/4, or a calculation"), and many lesson hints are shared across differently worded questions; make both question-specific.
 2. Verify existing video links and embed availability lesson by lesson. Preserve useful Mathwise selections and add alternatives where they support a distinct explanation.
 3. Expand the four existing courses with common mistakes, worked applications, and interactive diagrams. Split course content into unit files as each course is revised.
 4. Improve course navigation, keyboard and screen-reader support, and responsive layouts. Add browser checks for progress, assessment submission, and certificates.
