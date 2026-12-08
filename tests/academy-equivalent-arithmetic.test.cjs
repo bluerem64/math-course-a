@@ -51,15 +51,16 @@ test('Academy rejects malformed, oversized, and nonfinite numeric calculations',
   for (const answer of invalid) assert.ok(Number.isNaN(numeric(answer)), answer);
 });
 
-function openAttempt(mode, answers, { at = 0, deadline = null, done = false } = {}) {
+function openAttempt(mode, answers, { at = 0, deadline = null, done = false, questionOverrides = [] } = {}) {
   const questions = answers.map((_, i) => ({
     id: `numeric-${i}`, type: 'numeric', answer: 7, topic: [0, 0],
     prompt: `Calculate ${i + 1}`, hint: 'Combine the terms.', steps: ['The sum is seven.'],
+    ...questionOverrides[i],
   }));
   const bank = { count: questions.length, questions };
-  const course = { id: 'course', units: [{ title: 'Unit', lessons: [{ title: 'Lesson', questions }],
-    practiceTest: bank, unitExam: bank }] };
-  const key = mode + '.course.0' + (mode === 'check' ? '.0' : '');
+  const course = { id: 'course', title: 'Course', finalExam: bank,
+    units: [{ title: 'Unit', lessons: [{ title: 'Lesson', questions }], practiceTest: bank, unitExam: bank }] };
+  const key = mode + '.course' + (mode === 'final' ? '' : '.0') + (mode === 'check' ? '.0' : '');
   const attempt = {
     ids: questions.map(q => q.id), answers, at, deadline, done, seed: 1,
     checked: questions.map(() => false), ...(done ? { score: 80, correct: 4, passed: true } : {}),
@@ -89,7 +90,7 @@ function openAttempt(mode, answers, { at = 0, deadline = null, done = false } = 
   };
   const context = loadAssessment({
     state, save() {}, header() {}, esc: String, ico: () => '', button: () => '',
-    testUrl: () => '', unitUrl: () => '', lessonUrl: () => '', firstUnpassedUnit: () => -1,
+    testUrl: () => '', courseUrl: () => '', unitUrl: () => '', lessonUrl: () => '', firstUnpassedUnit: () => -1,
     Date: class extends Date { static now() { return now; } },
     setInterval(callback) { tick = callback; }, clearInterval() {},
   });
@@ -116,6 +117,30 @@ test('malformed responses stay editable in the lesson quiz and unit practice', (
     player.advance();
     assert.equal(player.attempt.checked[0], true);
     assert.match(player.target.html, /<b>Correct\.<\/b>/);
+  }
+});
+
+test('numeric assessment help and format errors use the active question precision', () => {
+  const questionOverrides = [{ decimalPlaces: 4, answer: 7 / 11, answerDisplay: '7/11 (about 0.6364)' }];
+  const format = 'Use an exact fraction or a decimal rounded to 4 places.';
+  const feedback = 'Check the format and arithmetic. ' + format;
+  for (const mode of ['check', 'practice', 'exam', 'final']) {
+    const practice = mode === 'check' || mode === 'practice';
+    const player = openAttempt(mode, ['7/0', '7', '7', '7', '7'], { at: 4, questionOverrides });
+    assert.match(player.target.html, /Use a number, a fraction like 3\/4/);
+    if (practice) {
+      player.jump(0);
+      player.advance();
+      assert.equal(player.target.querySelector('.qa-note').textContent, feedback);
+      assert.equal(player.attempt.checked[0], false);
+    } else {
+      player.advance();
+      assert.ok(player.target.html.includes(feedback));
+      assert.equal(player.attempt.at, 0);
+      assert.equal(player.attempt.done, false);
+    }
+    assert.match(player.target.html, /aria-describedby="([^"]+)"[^>]*><span id="\1" class="micro">Use an exact fraction or a decimal rounded to 4 places\.<\/span>/);
+    assert.doesNotMatch(player.target.html, /7\/11|0\.6364|Correct answer/);
   }
 });
 
