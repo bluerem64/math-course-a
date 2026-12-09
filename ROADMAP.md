@@ -6,6 +6,7 @@
 - Step-by-step activities return keyboard focus to the answer when it needs correction and move focus to the next step after a correct answer.
 - Academy numeric assessments accept equivalent numbers, fractions, and closed arithmetic. Format feedback keeps malformed entries editable before grading. Grouped mixed fractions such as `1,000½` are supported.
 - All Academy units, lessons, practice tests, and unit exams are open in any order. Passing every unit exam still unlocks the final.
+- The Academy course dashboard and locked final page show how many unit exams have passed and link directly to the remaining exams.
 - Practice and exam attempts avoid repeated question prompts. Finals draw a balanced share of questions from every unit.
 - The Precalculus trigonometric identities unit has question variants for quadrant signs, double angles, and solutions on an interval.
 - Academy numeric questions with non-terminating answers (23 in Geometry units 6, 9, and 10 and Precalculus unit 5) now state "exact fraction or a decimal rounded to 4 places", accept both forms, and show the exact value in the answer and worked steps. Run `node --test tests/*.test.cjs` (the bare `tests/` directory form fails on Node 22).
