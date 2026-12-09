@@ -57,8 +57,8 @@ const lid=(c,u,l)=>c.id+"."+u+"."+l;
 const examKey=(c,u)=>"exam."+c.id+"."+u;
 const colorStyle=c=>'--accent:'+c.accent+';--soft:'+c.soft;
 function passed(key){return Number(state.scores[key]?.best??-1)>=80}
-function firstUnpassedUnit(c){return c.units.findIndex((_,i)=>!passed(examKey(c,i)))}
-function canTakeFinal(c){return firstUnpassedUnit(c)===-1}
+function remainingUnitExams(c){return [...c.units.keys()].filter(i=>!passed(examKey(c,i)))}
+function firstUnpassedUnit(c){return remainingUnitExams(c)[0]??-1}
 function progress(c){
  const weight=c.units.reduce((sum,u)=>sum+u.lessons.length+1,1);
  const earned=c.units.reduce((sum,u,i)=>sum+(passed(examKey(c,i))?u.lessons.length+1:u.lessons.filter((_,j)=>state.done[lid(c,i,j)]).length),Number(passed("final."+c.id)));
@@ -99,15 +99,22 @@ function preview(c){
  const action='<button class="button primary" data-enroll="'+c.id+'">'+ico("book")+(state.enrolled[c.id]?'Open course':'Start course')+'</button>';
  return '<div class="wrap">'+crumbs([["Course catalog","#catalog"],[c.title+" preview"]])+banner(c,"Course preview · "+c.level,action)+'<div class="split"><div><section class="panel"><h2>What you’ll learn</h2><ul>'+c.outcomes.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul></section><section class="panel"><h2>Course units</h2><ol class="preview-units">'+c.units.map(u=>'<li>'+esc(u.title)+'</li>').join("")+'</ol></section></div><div class="aside"><section class="panel"><h2>Before you begin</h2><p><strong>Prerequisite</strong><br>'+esc(c.prereqLong)+'</p><p><strong>Estimated study time</strong><br>'+esc(c.hours)+' hours, at your own pace.</p><p class="micro">'+c.units.reduce((a,u)=>a+u.lessons.length,0)+' lessons · A practice test and exam in each unit</p></section><section class="panel"><div class="eyebrow">'+ico("eye")+'Sample lesson</div><h3>'+esc(sample.title)+'</h3><p>'+esc(sample.body)+'</p><div class="worked"><strong>Try the example</strong><p>'+esc(sample.example)+'</p><details><summary>See solution</summary><ol>'+sample.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol></details></div></section></div></div></div>'}
 function itemLink(label,url,icon,status,done=false){const tag=url?"a":"div";return '<'+tag+' class="item-link '+(done?'done':'')+'"'+(url?' href="'+esc(url)+'"':'')+'>'+ico(!url?"lock":done?"checkcircle":icon)+'<span>'+esc(label)+'</span><small>'+esc(status)+'</small></'+tag+'>'}
+function finalRequirements(c,remaining){
+ const count=c.units.length-remaining.length;
+ const progress='<p class="sectiongap"><strong>'+count+' of '+c.units.length+' unit exams passed</strong></p>';
+ if(!remaining.length)return progress;
+ const links=remaining.map(i=>'<li><a class="link" href="'+esc(testUrl("exam",c,i))+'">'+esc('Unit '+(i+1)+' exam · '+c.units[i].title)+'</a></li>');
+ return progress+'<ul aria-label="Remaining unit exams">'+links.join("")+'</ul>';
+}
 function coursePage(c,selected){
- const pct=progress(c),examCount=c.units.filter((_,i)=>passed(examKey(c,i))).length;
- const nextUnit=firstUnpassedUnit(c),finalReady=nextUnit===-1,finalPassed=passed("final."+c.id);
- const cur=selected??(finalReady?c.units.length-1:nextUnit);
+ const remaining=remainingUnitExams(c),examCount=c.units.length-remaining.length;
+ const pct=progress(c),finalReady=!remaining.length,finalPassed=passed("final."+c.id);
+ const cur=selected??remaining[0]??c.units.length-1;
  const unitList=c.units.map((u,i)=>{
   const passedUnit=passed(examKey(c,i)),pj="practice."+c.id+"."+i;
   return '<details class="unit-row" id="unit-'+(i+1)+'"'+(cur===i?' open':'')+'><summary><span class="unit-num">'+(passedUnit?ico("check"):String(i+1).padStart(2,"0"))+'</span><span><strong>'+esc(u.title)+'</strong><small>'+u.lessons.length+' lessons · '+(passedUnit?'Unit passed':'Ready to study')+'</small></span>'+ico("down")+'</summary><div class="unitbody"><p>'+esc(u.summary)+'</p>'+u.lessons.map((l,j)=>itemLink(l.title,lessonUrl(c,i,j),"book",state.done[lid(c,i,j)]?'Complete':'Lesson '+(j+1),!!state.done[lid(c,i,j)])).join("")+itemLink("Unit practice test",testUrl("practice",c,i),"pencil",state.scores[pj]?'Best '+state.scores[pj].best+'%':"12 questions",!!state.scores[pj])+itemLink("Unit exam",testUrl("exam",c,i),"file",state.scores[examKey(c,i)]?'Best '+state.scores[examKey(c,i)].best+'%':"16 questions",passedUnit)+'</div></details>'
  }).join("");
  const action=button(finalPassed?"View certificate":"Continue learning",continueUrl(c),"book",true);
  const advice=finalPassed?"Your certificate is ready to print or save.":finalReady?"You’ve passed every unit. Take the cumulative final when you’re ready.":"Study units in any order. Score at least 80% on every unit exam to open the course final.";
- return '<div class="wrap">'+crumbs([["Courses","#catalog"],[c.title]])+banner(c,"Course dashboard",action)+'<div class="progress-card"><strong>Course progress</strong><div class="track" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div><strong>'+pct+'%</strong></div><div class="split"><div><div class="section-head"><h2>Course curriculum</h2><span>'+examCount+' of '+c.units.length+' units passed</span></div><div class="unit-list">'+unitList+'</div></div><div class="aside"><section class="panel"><div class="big-icon">'+ico("compass")+'</div><h3>'+(finalPassed?"Course complete":'Your next step')+'</h3><p>'+esc(advice)+'</p></section><section class="panel"><h2>Course final</h2><p>40 cumulative questions · 80% to pass</p>'+itemLink("Take the final",finalReady?testUrl("final",c):null,"flag",finalReady?"Ready":"Pass all unit exams")+itemLink("Completion certificate",finalPassed?"#certificate/"+c.id:null,"award",finalPassed?"Earned":"Pass the final")+'</section><section class="panel"><h2>Math lab</h2><p>'+esc(c.labDescription)+'</p><div class="button-row">'+button("Open explorer","#labs/"+c.id,"graph")+'</div></section></div></div></div>';
+ return '<div class="wrap">'+crumbs([["Courses","#catalog"],[c.title]])+banner(c,"Course dashboard",action)+'<div class="progress-card"><strong>Course progress</strong><div class="track" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div><strong>'+pct+'%</strong></div><div class="split"><div><div class="section-head"><h2>Course curriculum</h2><span>'+examCount+' of '+c.units.length+' units passed</span></div><div class="unit-list">'+unitList+'</div></div><div class="aside"><section class="panel"><div class="big-icon">'+ico("compass")+'</div><h3>'+(finalPassed?"Course complete":'Your next step')+'</h3><p>'+esc(advice)+'</p></section><section class="panel"><h2>Course final</h2><p>40 cumulative questions · 80% to pass</p>'+itemLink("Take the final",finalReady?testUrl("final",c):null,"flag",finalReady?"Ready":"Pass all unit exams")+itemLink("Completion certificate",finalPassed?"#certificate/"+c.id:null,"award",finalPassed?"Earned":"Pass the final")+finalRequirements(c,remaining)+'</section><section class="panel"><h2>Math lab</h2><p>'+esc(c.labDescription)+'</p><div class="button-row">'+button("Open explorer","#labs/"+c.id,"graph")+'</div></section></div></div></div>';
 }
